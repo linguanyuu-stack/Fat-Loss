@@ -9,8 +9,8 @@
 ### 1. 核心醫學實證報告（醫師版）
 - [`report.html`](./report.html)：**自成一體（Self-contained）的臨床實證報告原始檔**（所有 CSS 與 6 張手刻醫學數據／機轉 SVG 圖表均為 100% inline，離線開啟與列印零失真，後續更新章節直接修改此檔即可）。
 - [`減重與骨骼肌代謝_臨床實證報告.pdf`](./減重與骨骼肌代謝_臨床實證報告.pdf)：透過 Chrome DevTools Protocol 印出之 **A4 印刷級 PDF**（含頁碼與分頁防截斷 QA）。
-- [`待調閱清單.md`](./待調閱清單.md)：遵循學術倫理（全程不使用 Sci-Hub），詳列 **6 篇受期刊付費牆限制而僅以官方摘要核實（`EV-U`）之論文清單**。
-- [`papers/`](./papers/)：當醫師從醫院或學會圖書館取得待調閱論文之合法 PDF 後，請直接放入此資料夾並告知 AI 檔名，即可抽提全文表格並升級證據標章。
+- [`待調閱清單.md`](./待調閱清單.md)：遵循學術倫理（全程不使用 Sci-Hub），完整記錄 **5 篇已補齊全文 PDF 之二次核驗與修訂明細**，以及剩餘 3 項選讀補充附錄／次要文獻（`EV-U`）。
+- [`papers/`](./papers/)：存放醫師合法調閱歸檔之核心期刊全文 PDF（目前已收錄 AWGS 2025、AWGS 2019、STEP 1 *NEJM*、Longland 2016 *AJCN*、Zhou 2018 電針 RCT 共 5 篇去重全文）。
 
 ### 2. 已安裝之專案專屬 Skills（位於 `.agents/skills/`，開啟本 Repo 即可自動載入）
 1. **[`medical-evidence-report`](./.agents/skills/medical-evidence-report/SKILL.md)**：
