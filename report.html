@@ -1,0 +1,1816 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>減重與骨骼肌代謝：從身體組成判讀到復胖防禦的臨床醫學實證報告</title>
+<style>
+  @page {
+    size: A4 portrait;
+    margin: 13mm 14mm 16mm 14mm;
+  }
+
+  :root {
+    --paper: #fcfbf8;
+    --paper-tint: #f5f3ed;
+    --card: #ffffff;
+    --ink: #141e2e;
+    --ink2: #334155;
+    --mute: #64748b;
+    --rule: #d6dde6;
+    --rule-strong: #94a3b8;
+
+    /* Fixed 4-series colorblind-safe data palette (from medical-evidence-report spec) */
+    --c-blue: #2a78d6;
+    --c-blue-soft: #eaf2fc;
+    --c-orange: #eb6834;
+    --c-orange-soft: #fdf0ea;
+    --c-green: #1baf7a;
+    --c-green-soft: #e8f8f2;
+    --c-yellow: #eda100;
+    --c-yellow-soft: #fef7e6;
+
+    /* Semantic status colors (never reused as 5th data series) */
+    --good: #15803d;
+    --warning: #b45309;
+    --serious: #c2410c;
+    --critical: #b91c1c;
+    --tcm-accent: #8f3422;
+    --tcm-soft: #fbf1ee;
+
+    --serif: "Noto Serif CJK TC", "Noto Serif TC", "Source Han Serif TC", Georgia, serif;
+    --sans: "Noto Sans CJK TC", "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", system-ui, sans-serif;
+    --mono: "JetBrains Mono", "DejaVu Sans Mono", ui-monospace, monospace;
+  }
+
+  * {
+    box-sizing: border-box;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--sans);
+    font-size: 9.6pt;
+    line-height: 1.68;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .container {
+    max-width: 182mm;
+    margin: 0 auto;
+  }
+
+  @media screen {
+    body {
+      background: #e2e8f0;
+      padding: 24px 12px 64px;
+    }
+    .container {
+      max-width: 210mm;
+      background: var(--paper);
+      padding: 16mm 16mm 20mm;
+      box-shadow: 0 18px 48px rgba(15, 23, 42, 0.14);
+      border-radius: 6px;
+    }
+  }
+
+  /* Page break utilities */
+  .page-break {
+    break-before: page;
+    page-break-before: always;
+  }
+
+  .avoid-break,
+  figure,
+  tr,
+  .toc-card,
+  .callout,
+  .stat-row,
+  .part-header,
+  .tcm-classic,
+  .cover-card {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+  thead {
+    display: table-header-group;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--serif);
+    color: var(--ink);
+    margin: 0;
+    break-after: avoid;
+    page-break-after: avoid;
+  }
+
+  p {
+    margin: 0.55em 0;
+    text-align: justify;
+  }
+
+  ul, ol {
+    margin: 0.45em 0 0.65em;
+    padding-left: 1.35em;
+  }
+
+  li {
+    margin-bottom: 0.28em;
+  }
+
+  a {
+    color: var(--c-blue);
+    text-decoration: none;
+  }
+
+  code, .num, .pmid {
+    font-family: var(--mono);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .pmid {
+    font-size: 7.8pt;
+    color: var(--ink2);
+    background: #eef2f6;
+    padding: 0.5px 4px;
+    border-radius: 3px;
+    white-space: nowrap;
+  }
+
+  /* ==================== COVER PAGE ==================== */
+  .cover {
+    background: linear-gradient(160deg, #111c2d 0%, #192a42 62%, #1f3552 100%);
+    color: #f8fafc;
+    border-radius: 10px;
+    padding: 26px 28px 24px;
+    position: relative;
+    overflow: hidden;
+    border: 1px solid #2b4263;
+  }
+
+  .cover-kicker {
+    font-family: var(--mono);
+    font-size: 8.2pt;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: #fbbf24;
+    margin-bottom: 8px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.16);
+    padding-bottom: 8px;
+  }
+
+  .cover h1 {
+    color: #ffffff;
+    font-size: 22.5pt;
+    line-height: 1.24;
+    font-weight: 900;
+    letter-spacing: -0.01em;
+    margin: 10px 0 8px;
+  }
+
+  .cover h1 span.accent {
+    color: #6ee7b7;
+  }
+
+  .cover-sub {
+    font-size: 10.6pt;
+    line-height: 1.62;
+    color: #cbd5e1;
+    margin-bottom: 16px;
+    max-width: 96%;
+  }
+
+  .cover-diagram-wrap {
+    background: rgba(15, 23, 42, 0.58);
+    border: 1px solid rgba(148, 163, 184, 0.28);
+    border-radius: 8px;
+    padding: 12px 14px 10px;
+    margin: 14px 0;
+  }
+
+  .cover-meta-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+    margin-top: 14px;
+  }
+
+  .cover-meta-item {
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 6px;
+    padding: 8px 10px;
+  }
+
+  .cover-meta-item .k {
+    font-family: var(--mono);
+    font-size: 7.2pt;
+    color: #94a3b8;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+  }
+
+  .cover-meta-item .v {
+    font-size: 8.8pt;
+    font-weight: 700;
+    color: #f1f5f9;
+    margin-top: 2px;
+    line-height: 1.35;
+  }
+
+  .ethics-banner {
+    margin-top: 12px;
+    padding: 9px 12px;
+    background: #fefce8;
+    border: 1px solid #fde047;
+    border-left: 4px solid #ca8a04;
+    border-radius: 6px;
+    font-size: 8.4pt;
+    color: #422006;
+    line-height: 1.55;
+  }
+
+  /* ==================== SECTION & PART HEADERS ==================== */
+  .part-header {
+    margin: 4px 0 14px;
+    padding: 14px 18px;
+    background: var(--ink);
+    color: #f8fafc;
+    border-radius: 8px;
+    border-left: 6px solid var(--c-blue);
+  }
+
+  .part-header.part-2 { border-left-color: var(--c-green); }
+  .part-header.part-3 { border-left-color: var(--c-orange); }
+  .part-header.part-4 { border-left-color: var(--c-yellow); }
+  .part-header.part-5 { background: #331914; border-left-color: #eb6834; }
+  .part-header.part-app { background: #1e293b; border-left-color: #94a3b8; }
+
+  .part-header .pk {
+    font-family: var(--mono);
+    font-size: 7.8pt;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: #93c5fd;
+    margin-bottom: 3px;
+  }
+  .part-header.part-2 .pk { color: #6ee7b7; }
+  .part-header.part-3 .pk { color: #fdba74; }
+  .part-header.part-4 .pk { color: #fde047; }
+  .part-header.part-5 .pk { color: #fca5a5; }
+
+  .part-header h2 {
+    color: #ffffff;
+    font-size: 15.5pt;
+    line-height: 1.28;
+    font-weight: 800;
+  }
+
+  .part-header p {
+    margin: 5px 0 0;
+    font-size: 8.8pt;
+    color: #cbd5e1;
+    text-align: left;
+  }
+
+  .sec-title {
+    margin: 15px 0 7px;
+    padding-bottom: 4px;
+    border-bottom: 1.5px solid var(--ink);
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+  }
+
+  .sec-title .sn {
+    font-family: var(--mono);
+    font-size: 9pt;
+    font-weight: 700;
+    color: #ffffff;
+    background: var(--ink);
+    padding: 1px 6px;
+    border-radius: 3px;
+  }
+
+  .sec-title h3 {
+    font-size: 12pt;
+    font-weight: 800;
+    line-height: 1.3;
+  }
+
+  h4.subhead {
+    font-family: var(--sans);
+    font-size: 9.8pt;
+    font-weight: 700;
+    color: var(--ink);
+    margin: 10px 0 4px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  h4.subhead::before {
+    content: "";
+    display: inline-block;
+    width: 4px;
+    height: 12px;
+    background: var(--c-blue);
+    border-radius: 2px;
+  }
+
+  /* ==================== EVIDENCE BADGES (5 LEVELS) ==================== */
+  .ev {
+    display: inline-block;
+    font-family: var(--mono);
+    font-size: 7.2pt;
+    font-weight: 700;
+    padding: 0.5px 5.5px;
+    border-radius: 4px;
+    vertical-align: 1px;
+    margin: 0 2px;
+    white-space: nowrap;
+    line-height: 1.45;
+  }
+  .ev-a { background: #dcfce7; color: #14532d; border: 1px solid #86efac; }
+  .ev-b { background: #dbeafe; color: #1e3a8a; border: 1px solid #93c5fd; }
+  .ev-c { background: #fef3c7; color: #78350f; border: 1px solid #fcd34d; }
+  .ev-x { background: #fee2e2; color: #991b1b; border: 1px solid #fca5a5; }
+  .ev-u { background: #f3e8ff; color: #581c87; border: 1px dashed #c084fc; }
+
+  /* ==================== STAT BRICKS ==================== */
+  .stat-row {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 9px;
+    margin: 10px 0 12px;
+  }
+  .stat-row.cols-4 {
+    grid-template-columns: repeat(4, 1fr);
+  }
+
+  .stat-brick {
+    background: var(--card);
+    border: 1px solid var(--rule);
+    border-top: 3px solid var(--c-blue);
+    border-radius: 6px;
+    padding: 8px 10px;
+  }
+  .stat-brick.orange { border-top-color: var(--c-orange); }
+  .stat-brick.green { border-top-color: var(--c-green); }
+  .stat-brick.yellow { border-top-color: var(--c-yellow); }
+
+  .stat-brick .val {
+    font-family: var(--mono);
+    font-size: 14pt;
+    font-weight: 800;
+    color: var(--ink);
+    line-height: 1.18;
+  }
+  .stat-brick .unit {
+    font-size: 8pt;
+    font-weight: 600;
+    color: var(--mute);
+  }
+  .stat-brick .lbl {
+    font-size: 8.1pt;
+    color: var(--ink2);
+    margin-top: 3px;
+    line-height: 1.4;
+  }
+
+  /* ==================== CALLOUT BOXES ==================== */
+  .callout {
+    border-radius: 6px;
+    padding: 9px 12px;
+    margin: 10px 0;
+    border: 1px solid var(--rule);
+    background: var(--card);
+  }
+
+  .callout .ct {
+    font-family: var(--mono);
+    font-size: 7.6pt;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    margin-bottom: 3px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .callout p {
+    margin: 0.25em 0;
+    font-size: 9pt;
+    line-height: 1.6;
+  }
+
+  .c-myth { background: #fff5f5; border-color: #fecaca; border-left: 4px solid var(--critical); }
+  .c-myth .ct { color: var(--critical); }
+
+  .c-pearl { background: #f0f7ff; border-color: #bfdbfe; border-left: 4px solid var(--c-blue); }
+  .c-pearl .ct { color: #1d4ed8; }
+
+  .c-safe { background: #fffbeb; border-color: #fde68a; border-left: 4px solid var(--serious); }
+  .c-safe .ct { color: var(--serious); }
+
+  .c-new { background: #ecfdf5; border-color: #a7f3d0; border-left: 4px solid var(--c-green); }
+  .c-new .ct { color: var(--good); }
+
+  .c-say {
+    background: #162235;
+    color: #f1f5f9;
+    border: 1px solid #2b3d59;
+    border-left: 5px solid var(--c-yellow);
+    padding: 10px 14px;
+    margin: 11px 0 14px;
+  }
+  .c-say .ct {
+    color: #fbbf24;
+    font-size: 7.8pt;
+  }
+  .c-say p {
+    color: #f8fafc;
+    font-size: 9.2pt;
+    line-height: 1.65;
+    text-align: left;
+  }
+  .c-say strong {
+    color: #fde68a;
+  }
+
+  /* TCM specialized boxes */
+  .tcm-classic {
+    background: var(--tcm-soft);
+    border: 1px solid #e7c6bc;
+    border-left: 4px solid var(--tcm-accent);
+    border-radius: 6px;
+    padding: 9px 12px;
+    margin: 10px 0;
+  }
+  .tcm-classic .ct {
+    font-family: var(--mono);
+    font-size: 7.6pt;
+    font-weight: 800;
+    color: var(--tcm-accent);
+    letter-spacing: 0.08em;
+    margin-bottom: 3px;
+  }
+  .tcm-classic .quote {
+    font-family: var(--serif);
+    font-size: 9.8pt;
+    font-weight: 700;
+    color: #4a1c13;
+    line-height: 1.65;
+    margin-bottom: 4px;
+  }
+
+  /* ==================== TABLES ==================== */
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 9px 0 12px;
+    font-size: 8.4pt;
+    background: var(--card);
+    border: 1px solid var(--rule);
+  }
+
+  th, td {
+    padding: 5.5px 7.5px;
+    border-bottom: 1px solid var(--rule);
+    text-align: left;
+    vertical-align: top;
+    line-height: 1.48;
+  }
+
+  th {
+    background: #1e293b;
+    color: #f8fafc;
+    font-weight: 700;
+    font-size: 8pt;
+    letter-spacing: 0.02em;
+  }
+
+  tr:nth-child(even) td {
+    background: #f8fafc;
+  }
+
+  td.r, th.r {
+    text-align: right;
+    font-family: var(--mono);
+    white-space: nowrap;
+  }
+
+  /* ==================== FIGURES & INLINE SVG ==================== */
+  figure {
+    margin: 11px 0 13px;
+    background: var(--card);
+    border: 1px solid var(--rule);
+    border-radius: 7px;
+    padding: 10px 12px 9px;
+  }
+
+  figure .fig-head {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    margin-bottom: 6px;
+    border-bottom: 1px solid #eef2f6;
+    padding-bottom: 5px;
+  }
+
+  figure .fig-num {
+    font-family: var(--mono);
+    font-size: 7.8pt;
+    font-weight: 800;
+    color: var(--c-blue);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+  }
+
+  figure .fig-title {
+    font-family: var(--serif);
+    font-size: 10pt;
+    font-weight: 800;
+    color: var(--ink);
+  }
+
+  figure svg {
+    width: 100%;
+    height: auto;
+    display: block;
+    font-family: "Noto Sans CJK TC", "Noto Sans TC", sans-serif;
+  }
+
+  figcaption {
+    margin-top: 6px;
+    padding-top: 5px;
+    border-top: 1px dashed var(--rule);
+    font-size: 7.9pt;
+    color: var(--ink2);
+    line-height: 1.5;
+  }
+
+  /* Two-column clinical comparison grid */
+  .grid-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin: 8px 0;
+  }
+
+  .toc-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin: 8px 0 12px;
+  }
+
+  .toc-card {
+    background: var(--card);
+    border: 1px solid var(--rule);
+    border-radius: 6px;
+    padding: 7px 10px;
+  }
+  .toc-card .tk {
+    font-family: var(--mono);
+    font-size: 7.4pt;
+    font-weight: 700;
+    color: var(--c-blue);
+  }
+  .toc-card .tt {
+    font-family: var(--serif);
+    font-weight: 800;
+    font-size: 9.2pt;
+    margin: 1px 0 2px;
+  }
+  .toc-card .td {
+    font-size: 7.9pt;
+    color: var(--ink2);
+    line-height: 1.42;
+  }
+</style>
+</head>
+<body>
+<div class="container">
+
+  <!-- ===================================================================== -->
+  <!-- PAGE 1: COVER & CLINICAL RATIONALE                                    -->
+  <!-- ===================================================================== -->
+  <div class="cover cover-card">
+    <div class="cover-kicker">
+      <span>CLINICAL EVIDENCE REPORT · 診所醫師實證更新報告</span>
+      <span>EDITION 2026.12 · 臨床教科書版</span>
+    </div>
+    <h1>減重與骨骼肌代謝：<br><span class="accent">從身體組成判讀到復胖防禦</span>的臨床實證</h1>
+    <div class="cover-sub">
+      串聯能量消耗解剖學、肌動素（Myokines）內分泌對話、BIA／DXA／D<sub>3</sub>-Creatine 測量陷阱、代謝適應與補償性復胖（Collateral Fattening）機轉，以及 GLP-1 時代下的「護肌減脂」運動營養與中醫脾主肌肉雙軌整合指南。
+    </div>
+
+    <div class="cover-diagram-wrap">
+      <svg viewBox="0 0 720 175" xmlns="http://www.w3.org/2000/svg" aria-label="減重品質雙路徑概念示意圖">
+        <!-- Background subtle grid -->
+        <rect x="0" y="0" width="720" height="175" rx="6" fill="#0f172a"/>
+        <!-- Left Node: Weight Loss Trigger -->
+        <rect x="16" y="48" width="136" height="78" rx="6" fill="#1e293b" stroke="#475569" stroke-width="1.5"/>
+        <text x="84" y="74" text-anchor="middle" fill="#f8fafc" font-size="12" font-weight="700">負能量平衡（減重）</text>
+        <text x="84" y="93" text-anchor="middle" fill="#94a3b8" font-size="10">節食 / 藥物 / 代謝手術</text>
+        <text x="84" y="111" text-anchor="middle" fill="#fbbf24" font-size="9.5" font-family="monospace">體重計數字同樣下降 ↓</text>
+
+        <!-- Upper Branch: Unprotected Weight Loss -->
+        <path d="M 152 68 C 185 68, 190 38, 222 38" fill="none" stroke="#eb6834" stroke-width="2.2"/>
+        <polygon points="222,34 230,38 222,42" fill="#eb6834"/>
+        <rect x="232" y="12" width="218" height="54" rx="6" fill="#2a1815" stroke="#eb6834" stroke-width="1.4"/>
+        <text x="341" y="32" text-anchor="middle" fill="#fdba74" font-size="11" font-weight="700">路徑 A：無護肌減重（盲目節食／單靠藥物）</text>
+        <text x="341" y="49" text-anchor="middle" fill="#cbd5e1" font-size="9.5">瘦體流失占總減重 25–40% · 肌力與骨密度下滑</text>
+
+        <path d="M 450 38 L 482 38" fill="none" stroke="#eb6834" stroke-width="2.2"/>
+        <polygon points="482,34 490,38 482,42" fill="#eb6834"/>
+        <rect x="492" y="12" width="212" height="54" rx="6" fill="#3b1816" stroke="#f87171" stroke-width="1.4"/>
+        <text x="598" y="31" text-anchor="middle" fill="#fca5a5" font-size="11" font-weight="700">補償性過食與脂肪超調復胖</text>
+        <text x="598" y="48" text-anchor="middle" fill="#e2e8f0" font-size="9.3">瘦體赤字驅動飢餓 → 越減體脂率越高（虛胖）</text>
+
+        <!-- Lower Branch: Muscle-Conscious Fat Loss -->
+        <path d="M 152 106 C 185 106, 190 136, 222 136" fill="none" stroke="#1baf7a" stroke-width="2.2"/>
+        <polygon points="222,132 230,136 222,140" fill="#1baf7a"/>
+        <rect x="232" y="108" width="218" height="54" rx="6" fill="#102a24" stroke="#1baf7a" stroke-width="1.4"/>
+        <text x="341" y="128" text-anchor="middle" fill="#6ee7b7" font-size="11" font-weight="700">路徑 B：護肌減脂（阻力訓練＋足量蛋白質）</text>
+        <text x="341" y="145" text-anchor="middle" fill="#cbd5e1" font-size="9.5">阻力刺激保留 &gt;90% 瘦體 · 改善肌內脂肪浸潤</text>
+
+        <path d="M 450 136 L 482 136" fill="none" stroke="#1baf7a" stroke-width="2.2"/>
+        <polygon points="482,132 490,136 482,140" fill="#1baf7a"/>
+        <rect x="492" y="108" width="212" height="54" rx="6" fill="#0d332a" stroke="#34d399" stroke-width="1.4"/>
+        <text x="598" y="127" text-anchor="middle" fill="#a7f3d0" font-size="11" font-weight="700">代謝彈性與長期體重維持</text>
+        <text x="598" y="144" text-anchor="middle" fill="#e2e8f0" font-size="9.3">保住血糖儲存庫（80% 處置）與活動產熱底盤</text>
+
+        <text x="360" y="90" text-anchor="middle" fill="#94a3b8" font-size="9">概念示意（非比例診斷影像）：決定減重成敗的核心不在「掉了幾公斤」，而在「掉的是脂肪還是骨骼肌」</text>
+      </svg>
+    </div>
+
+    <div class="cover-meta-grid">
+      <div class="cover-meta-item">
+        <div class="k">TARGET AUDIENCE</div>
+        <div class="v">中／西醫門診醫師臨床決策與衛教底稿</div>
+      </div>
+      <div class="cover-meta-item">
+        <div class="k">LITERATURE WINDOW</div>
+        <div class="v">經典代謝基準＋2020–2026 最新指引與 RCT</div>
+      </div>
+      <div class="cover-meta-item">
+        <div class="k">VERIFIED SOURCES</div>
+        <div class="v">20 篇核心文獻（14 篇 PMC 全文＋6 篇摘要核實）</div>
+      </div>
+      <div class="cover-meta-item">
+        <div class="k">TCM INTEGRATION</div>
+        <div class="v">雙軌評讀：《素問》《脾胃論》與現代實證</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="ethics-banner">
+    <strong>學術倫理與查核聲明：</strong>本報告所有數據均經 PubMed、PubMed Central (PMC)、Europe PMC 或 ClinicalTrials.gov 官方登錄紀錄逐筆核對，<strong>全程未使用 Sci-Hub 或任何繞過付費牆之管道</strong>。凡受期刊付費牆限制而僅能由官方摘要核實之文獻，均誠實標示 <span class="ev ev-u">EV-U｜僅摘要核實</span> 並詳列於附錄《待調閱清單》，供醫師後續由機構圖書館合法補齊全文後二次核驗。
+  </div>
+
+  <div class="sec-title" style="margin-top: 12px;">
+    <span class="sn">GUIDE</span>
+    <h3>導讀：為什麼中醫減重門診必須把「骨骼肌」當成第一核心指標？</h3>
+  </div>
+  <p>
+    在減重門診中，病人最常盯著體重計上的「總公斤數」，但現代代謝醫學與高齡醫學已經將焦點從<strong>「減重的數量（Quantity of weight loss）」</strong>轉向<strong>「減重的品質（Quality of weight loss）」</strong><span class="pmid">PMID: 42722378</span>。無論是傳統極低熱量節食，或是近年席捲全球的腸泌素藥物（GLP-1 / GIP 受體促效劑），只要處於負能量平衡且缺乏機械張力與蛋白質保護，減掉的體重中往往有 <strong>25% 至 40% 屬於非脂肪之瘦體組織（Lean Mass / Fat-Free Mass）</strong><span class="pmid">PMID: 24447775</span> <span class="pmid">PMID: 39996356</span>。當病人反覆經歷「節食掉肌肉 → 代謝與活動耗能下降 → 瘦體赤字誘發補償性暴食 → 脂肪超調復胖」，就會演變成體重看似不重、體脂極高且四肢無力的<strong>「肌少症肥胖（Sarcopenic Obesity）」</strong>——這正是金元醫家李東垣在《脾胃論》中精準描述的<strong>「少食而肥，雖肥而四肢不舉」</strong>。
+  </p>
+
+  <div class="toc-grid">
+    <div class="toc-card">
+      <div class="tk">PART I · 生理與健康價值</div>
+      <div class="tt">為什麼骨骼肌是健康的底盤？四大代謝與內分泌角色</div>
+      <div class="td">拆解器官別靜息代謝率真相（13 vs 4.5 kcal/kg/day）、80% 胰島素血糖處置庫、肌動素（Myokines）抗發炎對話與全因死亡率實證。</div>
+    </div>
+    <div class="toc-card">
+      <div class="tk">PART II · 測量學與數據判讀</div>
+      <div class="tt">如何看懂 BIA（InBody）、DXA 與亞洲肌少症切點？</div>
+      <div class="td">釐清 FFM、Lean Mass 與真正收縮肌的差異；破解減重初期「脫水與肝醣排空＝假性掉肌」陷阱；整合 AWGS 2019/2025 與相位角（PhA）。</div>
+    </div>
+    <div class="toc-card">
+      <div class="tk">PART III · 減重成敗與復胖機轉</div>
+      <div class="tt">為什麼單靠少吃或停藥會復胖？從 1/4 法則到補償性增脂</div>
+      <div class="td">對照 STEP 1、SURMOUNT-1 身體組成數據；解析代謝適應（-499 kcal/d）與 Dulloo「瘦體赤字驅動過食（Collateral Fattening）」模型。</div>
+    </div>
+    <div class="toc-card">
+      <div class="tk">PART IV &amp; V · 臨床處方與中醫雙軌整合</div>
+      <div class="tt">護肌減脂黃金處方（運動＋蛋白質）與中醫「脾主肌肉」整合</div>
+      <div class="td">LITOE 試驗有氧 vs 重訓對決、1.62 g/kg/day 蛋白質折點、S-LiTE 停藥不復胖關鍵，以及中醫健脾益氣、電針與八段錦之雙軌實證與轉診紅旗。</div>
+    </div>
+  </div>
+
+  <table>
+    <thead>
+      <tr>
+        <th style="width: 18%;">證據標章</th>
+        <th style="width: 34%;">涵蓋研究設計與來源性質</th>
+        <th style="width: 48%;">本報告撰寫與門診解讀原則</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><span class="ev ev-a">EV-A｜高品質實證</span></td>
+        <td>國際學會臨床共識／指引、大型系統性回顧與統合分析（SR/MA）、多中心 RCT（已核對合法全文）</td>
+        <td>可作為門診標準建議（如阻力訓練護肌、1.6 g/kg 蛋白質閾值、ESPEN/EASO 篩檢流程），明確標註效應量與信賴區間。</td>
+      </tr>
+      <tr>
+        <td><span class="ev ev-b">EV-B｜中等／生理實證</span></td>
+        <td>中小型人體 RCT、大型世代追蹤（如 NHANES、MrOS）、代謝病房精準生理測量研究（已核對合法全文）</td>
+        <td>說明人群特徵與研究限制（如特定年齡層或觀察性相關），區分「相關性」與「因果性」，不誇大外推。</td>
+      </tr>
+      <tr>
+        <td><span class="ev ev-c">EV-C｜共識／經典傳承</span></td>
+        <td>專家臨床意見、中醫經典原著（《黃帝內經》《脾胃論》）、現代中醫辨證分型架構</td>
+        <td>用於病機理解、體質辨證與醫病溝通橋樑；<strong>嚴格與現代療效統計數據分軌呈現</strong>，不以古籍取代療效證據。</td>
+      </tr>
+      <tr>
+        <td><span class="ev ev-x">EV-X｜迷思／已反證</span></td>
+        <td>已被人體生理學或 RCT 推翻之坊間說法、商業儀器誤導話術</td>
+        <td>列於「破迷思」專欄，直接給出反證數字（例如糾正「長一公斤肌肉每天多燒 100 大卡」的誇大說法）。</td>
+      </tr>
+      <tr>
+        <td><span class="ev ev-u">EV-U｜僅摘要／待調閱</span></td>
+        <td>受期刊付費牆限制僅核對 PubMed 正式摘要之核心論文，或早期試驗次分析</td>
+        <td>僅引用官方摘要明載之主要終點數值，絕不推演未見之亞組圖表，並全數列入附錄《待調閱清單》。</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <!-- ===================================================================== -->
+  <!-- PART I: 為什麼骨骼肌是健康的？                                        -->
+  <!-- ===================================================================== -->
+  <div class="page-break"></div>
+
+  <div class="part-header">
+    <div class="pk">PART I · PHYSIOLOGY &amp; METABOLIC SIGNIFICANCE</div>
+    <h2>為什麼骨骼肌是健康的？重新認識人體最大的代謝與內分泌器官</h2>
+    <p>骨骼肌占健康成人體重約 32%–40%，它不僅是負責動作的馬達，更是穩定靜息耗能、餐後血糖處置、抗發炎內分泌與存活壽命的核心器官。</p>
+  </div>
+
+  <div class="stat-row cols-4">
+    <div class="stat-brick">
+      <div class="val">13.0 <span class="unit">kcal/kg/d</span></div>
+      <div class="lbl">骨骼肌單位靜息代謝率（約為脂肪組織 4.5 kcal/kg/d 的 <strong>2.9 倍</strong>）<span class="ev ev-b">EV-B</span></div>
+    </div>
+    <div class="stat-brick green">
+      <div class="val">~80%</div>
+      <div class="lbl">餐後／胰島素刺激下，全身葡萄糖由骨骼肌負責攝取與儲存 <span class="ev ev-a">EV-A</span></div>
+    </div>
+    <div class="stat-brick orange">
+      <div class="val">3–8% <span class="unit">/10年</span></div>
+      <div class="lbl">30 歲後每十年自然流失之肌肉量，60 歲後流失速率顯著加劇 <span class="ev ev-b">EV-B</span></div>
+    </div>
+    <div class="stat-brick yellow">
+      <div class="val">-20%</div>
+      <div class="lbl">高肌肉量指數四分位族群相較最低組之全因死亡風險下降幅度（HR 0.80）<span class="ev ev-b">EV-B</span></div>
+    </div>
+  </div>
+
+  <div class="sec-title">
+    <span class="sn">1.1</span>
+    <h3>能量消耗的真實解剖學：破除「一公斤肌肉燒 100 大卡」的偽科學</h3>
+  </div>
+
+  <p>
+    要向病人解釋肌肉的重要性，醫師自己必須先掌握精確的生理數字。坊間健身與減重廣告常宣稱「每增加 1 公斤肌肉，每天躺著就能多燃燒 70 到 100 大卡」，這是典型的誇大迷思 <span class="ev ev-x">EV-X</span>。根據 Elia 提出、並由 Wang 等人結合全身核磁共振（MRI）器官體積分割與間接熱量測定法（Indirect Calorimetry）在健康成人（n = 106 與跨年齡層世代 n = 131）中驗證的<strong>器官組織特異性靜息代謝率模型（Mechanistic Organ-Tissue REE Model）</strong><span class="ev ev-b">EV-B</span> <span class="pmid">PMID: 20962155</span> <span class="pmid">PMID: 25309131</span>：
+  </p>
+  <ul>
+    <li><strong>高耗能內臟器官（心、腎、腦、肝）</strong>：心臟與腎臟高達 <code>440 kcal/kg/day</code>，大腦為 <code>240 kcal/kg/day</code>，肝臟為 <code>200 kcal/kg/day</code>（50 歲以上微降至約 97%，即肝 194、腦 233、心腎 426 kcal/kg/day）。這四大器官合計僅占體重的 <strong>4.5%–4.6%</strong>，卻貢獻了全身靜息能量消耗（REE）高達 <strong>54%–55%</strong>！</li>
+    <li><strong>骨骼肌 vs. 脂肪組織（靜息狀態）</strong>：年輕與中年成人骨骼肌的靜息代謝率（<i>K</i><sub>i</sub>）為 <strong><code>13.0 kcal/kg/day</code></strong>（50 歲以上約 <code>12.6 kcal/kg/day</code>），而脂肪組織僅為 <strong><code>4.5 kcal/kg/day</code></strong>（50 歲以上約 <code>4.4 kcal/kg/day</code>）。換言之，在完全靜止不動時，1 公斤骨骼肌每天消耗的熱量大約是 1 公斤脂肪的 <strong>2.9 倍</strong>（淨差距約 8.5 kcal/day），但絕非 100 kcal/day。</li>
+  </ul>
+
+  <div class="callout c-myth">
+    <div class="ct">✕ 破迷思（Clinical Myth-Busting）｜那既然靜息只差 8.5 大卡，為什麼掉肌肉會讓減重大崩盤？</div>
+    <p>
+      因為<strong>沒有人一天 24 小時都處於完全靜止的基礎代謝狀態！</strong>骨骼肌是全身唯一能隨意大幅放大耗能的「可變排氣量引擎」。當我們走路、爬樓梯、提重物、維持姿勢（非運動性日常活動產熱，NEAT）以及進行運動（EAT）時，骨骼肌的耗能會瞬間放大數倍至數十倍；此外，餐後蛋白質合成與肝醣回補的攝食產熱效應（TEF）、收縮後的過量氧耗，都高度仰賴健康的骨骼肌總量。一旦減重減掉 5 公斤瘦體組織，病人不僅靜息代謝下滑，更會因為<strong>肌肉易疲勞而下意識減少日常走動與站立（NEAT 驟降每天可達 150–300 kcal）</strong>，這才是減重停滯與復胖的真正殺手 <span class="ev ev-b">EV-B</span> <span class="pmid">PMID: 29559726</span>。
+    </p>
+  </div>
+
+  <figure>
+    <div class="fig-head">
+      <span class="fig-num">FIGURE 1 · ORGAN-TISSUE METABOLIC RATE</span>
+      <span class="fig-title">人體各器官／組織之「體重占比」與「靜息能量消耗（REE）貢獻度」對照</span>
+    </div>
+    <svg viewBox="0 0 700 220" xmlns="http://www.w3.org/2000/svg" aria-label="人體器官體重占比與靜息代謝貢獻圖">
+      <rect x="0" y="0" width="700" height="220" fill="#ffffff"/>
+      <!-- Left Panel: Specific Ki values -->
+      <text x="14" y="20" fill="#141e2e" font-size="11" font-weight="700">A. 單位質量靜息代謝率 Ki (kcal/kg/day)</text>
+      <line x1="115" y1="32" x2="115" y2="188" stroke="#cbd5e1" stroke-width="1"/>
+
+      <!-- Heart & Kidneys 440 -->
+      <text x="108" y="50" text-anchor="end" fill="#334155" font-size="10">心臟 / 腎臟</text>
+      <rect x="115" y="38" width="164" height="16" rx="3" fill="#eda100"/>
+      <text x="285" y="50" fill="#141e2e" font-size="10" font-weight="700" font-family="monospace">440 kcal/kg/d</text>
+
+      <!-- Brain 240 -->
+      <text x="108" y="78" text-anchor="end" fill="#334155" font-size="10">大腦 (Brain)</text>
+      <rect x="115" y="66" width="108" height="16" rx="3" fill="#eda100" opacity="0.82"/>
+      <text x="229" y="78" fill="#141e2e" font-size="10" font-weight="700" font-family="monospace">240 kcal/kg/d</text>
+
+      <!-- Liver 200 -->
+      <text x="108" y="106" text-anchor="end" fill="#334155" font-size="10">肝臟 (Liver)</text>
+      <rect x="115" y="94" width="90" height="16" rx="3" fill="#eda100" opacity="0.7"/>
+      <text x="211" y="106" fill="#141e2e" font-size="10" font-weight="700" font-family="monospace">200 kcal/kg/d</text>
+
+      <!-- Skeletal Muscle 13.0 -->
+      <text x="108" y="140" text-anchor="end" fill="#1e3a8a" font-size="10.5" font-weight="700">骨骼肌 (SM)</text>
+      <rect x="115" y="128" width="36" height="18" rx="3" fill="#2a78d6"/>
+      <text x="157" y="141" fill="#2a78d6" font-size="10.5" font-weight="700" font-family="monospace">13.0 kcal/kg/d (脂肪的 2.9 倍)</text>
+
+      <!-- Adipose Tissue 4.5 -->
+      <text x="108" y="170" text-anchor="end" fill="#9a3412" font-size="10.5" font-weight="700">脂肪組織 (AT)</text>
+      <rect x="115" y="158" width="13" height="18" rx="3" fill="#eb6834"/>
+      <text x="134" y="171" fill="#eb6834" font-size="10.5" font-weight="700" font-family="monospace">4.5 kcal/kg/d (耗能最低)</text>
+
+      <text x="14" y="205" fill="#64748b" font-size="8.8">*註：骨骼肌條寬為視覺可讀性略作放大標示，實際數值皆直接標註於右側。</text>
+
+      <!-- Divider -->
+      <line x1="365" y1="14" x2="365" y2="206" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="4,3"/>
+
+      <!-- Right Panel: Share of Body Mass vs Share of BMR -->
+      <text x="382" y="20" fill="#141e2e" font-size="11" font-weight="700">B. 占全身體重比例 vs. 占靜息代謝貢獻（成人平均）</text>
+
+      <!-- Bar 1: Body Weight % -->
+      <text x="382" y="48" fill="#334155" font-size="10" font-weight="700">全身體重結構 (100% = 73.6 kg)</text>
+      <!-- 4 organs 4.6% = 14px, SM 35.9% = 108px, Residual 33.0% = 99px, AT 26.5% = 79px (total 300px) -->
+      <rect x="382" y="56" width="15" height="28" fill="#eda100"/>
+      <rect x="397" y="56" width="108" height="28" fill="#2a78d6"/>
+      <rect x="505" y="56" width="99" height="28" fill="#94a3b8"/>
+      <rect x="604" y="56" width="80" height="28" fill="#eb6834"/>
+      <text x="451" y="74" text-anchor="middle" fill="#ffffff" font-size="9.5" font-weight="700">骨骼肌 35.9%</text>
+      <text x="554" y="74" text-anchor="middle" fill="#ffffff" font-size="9">骨骼/殘餘 33.0%</text>
+      <text x="644" y="74" text-anchor="middle" fill="#ffffff" font-size="9.5" font-weight="700">脂肪 26.5%</text>
+      <text x="389" y="96" text-anchor="middle" fill="#b45309" font-size="8.5" font-weight="700">內臟 4.6%</text>
+
+      <!-- Bar 2: Resting BMR % -->
+      <text x="382" y="124" fill="#334155" font-size="10" font-weight="700">靜息代謝貢獻 REE (100% = 1,581 kcal/d)</text>
+      <!-- 4 organs ~54.5% = 163px, SM ~22% = 66px, Residual ~18% = 54px, AT ~5.5% = 17px -->
+      <rect x="382" y="132" width="163" height="28" fill="#eda100"/>
+      <rect x="545" y="132" width="66" height="28" fill="#2a78d6"/>
+      <rect x="611" y="132" width="54" height="28" fill="#94a3b8"/>
+      <rect x="665" y="132" width="19" height="28" fill="#eb6834"/>
+      <text x="463" y="150" text-anchor="middle" fill="#141e2e" font-size="9.5" font-weight="700">心腎腦肝占 ~54.5%</text>
+      <text x="578" y="150" text-anchor="middle" fill="#ffffff" font-size="9.2" font-weight="700">肌肉 ~22%</text>
+      <text x="638" y="150" text-anchor="middle" fill="#ffffff" font-size="8.5">殘餘 18%</text>
+      <text x="675" y="173" text-anchor="middle" fill="#c2410c" font-size="8.5" font-weight="700">脂肪僅 ~5.5%</text>
+
+      <!-- Highlight box -->
+      <rect x="382" y="182" width="302" height="26" rx="4" fill="#f0f7ff" stroke="#93c5fd"/>
+      <text x="533" y="199" text-anchor="middle" fill="#1e3a8a" font-size="9.2" font-weight="700">骨骼肌是唯一能透過「阻力訓練＋蛋白質」主動擴增的可控代謝池！</text>
+    </svg>
+    <figcaption>
+      <strong>資料來源：</strong>Elia (1992) 基準參數與 Wang Z, Bosy-Westphal A, Heymsfield SB, Müller MJ et al. <em>Am J Clin Nutr</em> 2010 (<span class="pmid">PMID: 20962155</span>) 及 <em>Int J Body Compos Res</em> 2012 (<span class="pmid">PMID: 25309131</span>, PMCID: PMC4192648，全文核對，n = 106，男 49／女 57，平均 36.1 歲)。脂肪雖占女性體重達 31.8%、男性 20.5%，但對靜息代謝貢獻僅分別為 6.7% 與 4.2%。
+    </figcaption>
+  </figure>
+
+  <div class="sec-title">
+    <span class="sn">1.2</span>
+    <h3>全身最大的「血糖海綿」、肌動素內分泌器官與長壽預測指標</h3>
+  </div>
+
+  <h4 class="subhead">1. 承接 80% 胰島素刺激葡萄糖處置的「代謝水槽（Metabolic Sink）」</h4>
+  <p>
+    許多減重病人伴隨糖尿病前期、多囊性卵巢或高胰島素血症。DeFronzo 與 Tripathy 透過正血糖高胰島素鉗夾技術（Euglycemic Hyperinsulinemic Clamp）與動靜脈導管研究證實：在餐後或胰島素刺激狀態下，<strong>全身周邊組織高達 80% 以上的葡萄糖攝取與處置發生在骨骼肌</strong>（其中約三分之二轉化為肌肝醣儲存，三分之一進入糖解與氧化），而脂肪組織僅占不到 5% <span class="ev ev-a">EV-A</span> <span class="pmid">PMID: 19875544</span>（PMC2811436 全文核對）。若減重過程中流失大量骨骼肌，等於把身體裝載碳水化合物的「水庫容量」拆掉一半——稍微恢復正常飲食，血糖與胰島素便劇烈飆升，多餘能量直接轉向肝臟與內臟脂肪堆積（De novo lipogenesis）。更關鍵的是，<strong>肌肉收縮本身可透過 AMPK 路徑直接促使 GLUT4 轉位至細胞膜，不依賴胰島素即可清除血糖</strong>，這是任何單純節食都無法取代的生理特權。
+  </p>
+
+  <h4 class="subhead">2. 收縮時分泌數百種「肌動素（Myokines）」的內分泌器官</h4>
+  <p>
+    過去醫學界只知道內臟脂肪會分泌促發炎的脂肪激素（Adipokines，如 TNF-α、Resistin、PAI-1），導致慢性低度發炎。Pedersen 與 Severinsen 等人的系列研究確立了<strong>「骨骼肌是人體最大的內分泌器官」</strong><span class="ev ev-a">EV-A</span> <span class="pmid">PMID: 32393961</span>（<em>Endocr Rev</em> 2020，PMC7288608 全文核對）：當肌纖維受到收縮刺激時，會合成並釋放數百種胜肽訊號分子（統稱 <strong>Myokines</strong>），與脂肪、肝臟、骨骼、大腦及免疫系統進行跨器官對話（Muscle–Organ Crosstalk）：
+  </p>
+  <ul>
+    <li><strong>肌肉源性 IL-6（運動急性期釋放）</strong>：與敗血症或肥胖巨噬細胞分泌的慢性促發炎 IL-6（伴隨 TNF-α 上升）截然不同！運動收縮時肌纖維在無 TNF-α 背景下脈衝式釋放 IL-6，反而能誘導抗發炎細胞激素 <strong>IL-10 與 IL-1ra</strong>，抑制 TNF-α，同時促進骨骼肌葡萄糖攝取、肝臟糖質調節與內臟脂肪分解（Lipolysis）<span class="ev ev-a">EV-A</span> <span class="pmid">PMID: 32393961</span>。</li>
+    <li><strong>跨器官保護網</strong>：肌肉收縮釋放的 <strong>Cathepsin B 與 BDNF</strong> 促進海馬迴神經可塑性與認知功能；<strong>Irisin、Meteorin-like 與 BAIBA</strong> 在動物與部分人體機轉研究中參與白色脂肪褐變（Browning）與脂質氧化 <span class="ev ev-b">EV-B</span>（註：Irisin 於人體之定量效應仍屬機轉探索階段，不宜誇大為單一減脂荷爾蒙）；對骨骼則透過機械張力與骨肌對話（Osteokine–Myokine crosstalk，如抑制 Myostatin 對成骨之負面作用）預防減重期骨質流失 <span class="ev ev-b">EV-B</span> <span class="pmid">PMID: 32393961</span>。</li>
+  </ul>
+
+  <h4 class="subhead">3. 存活率與健康壽命：為什麼 BMI 在中老年會失準，而「肌肉量指數」決定壽命？</h4>
+  <p>
+    臨床上常聽到「微胖老人活更久（肥胖悖論 Obesity Paradox）」，這其實是因為 BMI 無法區分脂肪與肌肉。Srikanthan 與 Karlamangla 分析美國 NHANES III 全國代表性世代共 <strong>3,659 名中老年成人</strong>（男性 ≥55 歲、女性 ≥65 歲，排除過輕與前 2 年內死亡之衰弱個案，中位數追蹤 13.2 年、共 2,012 例死亡），以身高平方校正之<strong>肌肉量指數（Muscle Mass Index = 骨骼肌質量 / 身高<sup>2</sup>）</strong>分四組並校正中廣型肥胖（腰臀比）與慢性病共病後發現：<strong>肌肉量最高四分位組相較於最低組，全因死亡風險顯著降低 20%</strong>（校正後風險比 Adjusted RR = <code>0.81</code>，95% CI 0.71–0.91；Hazard Ratio = <code>0.80</code>，95% CI 0.66–0.97）<span class="ev ev-b">EV-B</span> <span class="pmid">PMID: 24561114</span>（PMC4035379 全文核對）。此外，肌肉更是重症、手術或感染時的「胺基酸戰備銀行」與防跌倒護具。
+  </p>
+
+  <div class="callout c-say">
+    <div class="ct">💬 對病人可以直接這樣講（診間 30 秒白話衛教）</div>
+    <p>
+      「我們減重絕對不是要把身體『餓小一號』，而是要<strong>留住肌肉、減掉肥油</strong>。你可以把骨骼肌想像成身體裡最重要的三樣東西：第一，它是<strong>吃掉血糖的最大海綿</strong>，你吃進去的澱粉有八成要靠肌肉收下，把肌肉餓沒了，以後吃一點飯就變脂肪、得糖尿病；第二，它是<strong>會發電跟消炎的引擎</strong>，有動的時候會分泌保護內臟和血管的好物質；第三，它是下半輩子不跌倒、不失能的<strong>養老本</strong>。所以接下來我們不只看體重掉幾公斤，我更要幫你盯緊肌肉有沒有守住！」
+    </p>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- PART II: 測量學與數據判讀                                             -->
+  <!-- ===================================================================== -->
+  <div class="page-break"></div>
+
+  <div class="part-header part-2">
+    <div class="pk">PART II · BODY COMPOSITION METRICS &amp; CLINICAL INTERPRETATION</div>
+    <h2>在測量時應該如何看懂數據？破解體重計、BIA（InBody）與 DXA 的盲區</h2>
+    <p>為什麼斷食一週「掉 2 公斤肌肉」往往只是脫水假象？為什麼肥胖者看「身高校正肌肉量」會漏診肌少症？醫師必備的判讀SOP。</p>
+  </div>
+
+  <div class="sec-title">
+    <span class="sn">2.1</span>
+    <h3>先搞懂名詞解剖：除脂體重（FFM）≠ 瘦體組織（Lean Mass）≠ 骨骼肌（SMM）</h3>
+  </div>
+
+  <p>
+    無論閱讀國際減重論文（如 STEP 1、SURMOUNT-1）或解讀診所身體組成報告，最常發生的錯誤就是把<strong>「Lean Mass（瘦體軟組織）」直接翻譯並等同於「純骨骼肌」</strong>。事實上，人體組成在二室與三室模型中有嚴格的階層關係 <span class="ev ev-a">EV-A</span> <span class="pmid">PMID: 39996356</span> <span class="pmid">PMID: 42722378</span>：
+  </p>
+  <ul>
+    <li><strong>除脂體重（Fat-Free Mass, FFM）</strong>＝ 總體重 － 脂肪質量（Fat Mass）。包含：骨骼肌 ＋ 內臟器官 ＋ 皮膚結締組織 ＋ <strong>全身總水分（細胞內水 ICW ＋ 細胞外水 ECW）</strong> ＋ <strong>骨礦物質含量（BMC）</strong>。</li>
+    <li><strong>瘦體軟組織（Lean Mass / Lean Soft Tissue，DXA 報告常用詞）</strong>＝ 除脂體重（FFM）－ 骨礦物質（BMC）。注意：<strong>DXA 測出的 Lean Mass 依然包含所有細胞外水分、內臟器官、血液，甚至包含脂肪組織裡約 15% 的水分與結締基質！</strong>因此當一個重度肥胖者減掉 20 公斤脂肪組織時，光是因為「脂肪組織本身的血管與支撐水分跟著縮小」，DXA 上的 Lean Mass 就會跟著下降，並不代表真的掉了等量的收縮性肌纖維 <span class="ev ev-a">EV-A</span> <span class="pmid">PMID: 42722378</span>。</li>
+    <li><strong>四肢骨骼肌質量（Appendicular Skeletal Muscle Mass, ASM / ALM）</strong>：排除胸腹腔內臟干擾、僅計算雙手與雙腿的瘦體軟組織，是肌少症診斷的核心替代指標（約占全身骨骼肌的 75%）。</li>
+    <li><strong>真正的功能性肌小節質量（D<sub>3</sub>-Creatine 稀釋法）</strong>：口服穩定同位素標記肌酸（D<sub>3</sub>Cr），經尿液質譜測定全身肌酸池（98% 位於骨骼肌肌小節內），完全不受水腫、內臟或纖維化組織干擾。Cawthon 等人在 MrOS 大型老年男性世代（n = 1,382，平均 84.2 歲）證實：<strong>D<sub>3</sub>Cr 測得的相對肌肉量與步速、嚴重跌倒（最低四分位 OR = 2.49）及行動失能（OR = 2.15–6.1）呈現極強關聯，而傳統 DXA Lean Mass 與上述臨床失能的關聯卻相當微弱甚至不顯著</strong> <span class="ev ev-b">EV-B</span> <span class="pmid">PMID: 29897420</span> <span class="pmid">PMID: 32442245</span>。</li>
+  </ul>
+
+  <figure>
+    <div class="fig-head">
+      <span class="fig-num">FIGURE 2 · BODY COMPARTMENT ANATOMY &amp; HYDRATION ARTIFACT</span>
+      <span class="fig-title">身體組成名詞階層拆解圖：為什麼「低碳／斷食第一週」在 BIA 上會出現假性掉肌？</span>
+    </div>
+    <svg viewBox="0 0 700 205" xmlns="http://www.w3.org/2000/svg" aria-label="身體組成階層拆解圖">
+      <rect x="0" y="0" width="700" height="205" fill="#ffffff"/>
+      <!-- Tier 1: Total Body Weight -->
+      <text x="12" y="20" fill="#141e2e" font-size="10.5" font-weight="700">1. 總體重 (Total Body Weight)</text>
+      <rect x="12" y="26" width="210" height="28" rx="4" fill="#eb6834"/>
+      <text x="117" y="44" text-anchor="middle" fill="#ffffff" font-size="10" font-weight="700">脂肪質量 Fat Mass (脂質分子)</text>
+      <rect x="226" y="26" width="462" height="28" rx="4" fill="#1e293b"/>
+      <text x="457" y="44" text-anchor="middle" fill="#ffffff" font-size="10" font-weight="700">除脂體重 Fat-Free Mass (FFM)</text>
+
+      <!-- Connector arrows -->
+      <line x1="457" y1="54" x2="457" y2="68" stroke="#64748b" stroke-width="1.5"/>
+
+      <!-- Tier 2: DXA Lean Mass + BMC -->
+      <text x="226" y="80" fill="#141e2e" font-size="10" font-weight="700">2. DXA 拆解 FFM → 瘦體軟組織 (Lean Mass) ＋ 骨礦物質</text>
+      <rect x="226" y="86" width="402" height="28" rx="4" fill="#2a78d6"/>
+      <text x="427" y="104" text-anchor="middle" fill="#ffffff" font-size="9.8" font-weight="700">DXA Lean Mass (含骨骼肌＋內臟＋全身水分＋結締基質)</text>
+      <rect x="632" y="86" width="56" height="28" rx="4" fill="#94a3b8"/>
+      <text x="660" y="104" text-anchor="middle" fill="#ffffff" font-size="9" font-weight="700">骨質 BMC</text>
+
+      <!-- Connector arrows -->
+      <line x1="427" y1="114" x2="427" y2="128" stroke="#64748b" stroke-width="1.5"/>
+
+      <!-- Tier 3: What is actually inside Lean Mass -->
+      <text x="226" y="140" fill="#141e2e" font-size="10" font-weight="700">3. Lean Mass 內部真相（BIA 電阻法極易受右側水合狀態干擾！）</text>
+      <rect x="226" y="146" width="185" height="34" rx="4" fill="#1baf7a"/>
+      <text x="318" y="161" text-anchor="middle" fill="#ffffff" font-size="9.5" font-weight="700">真正收縮性骨骼肌蛋白</text>
+      <text x="318" y="174" text-anchor="middle" fill="#dcfce7" font-size="8.3">(D3-Creatine 唯一直接測量)</text>
+
+      <rect x="415" y="146" width="142" height="34" rx="4" fill="#eda100"/>
+      <text x="486" y="161" text-anchor="middle" fill="#141e2e" font-size="9.3" font-weight="700">肌肝醣 ＋ 結合水分</text>
+      <text x="486" y="174" text-anchor="middle" fill="#422006" font-size="8.2">(1g 肝醣抓 ~3g 水 → 假性掉肌主因)</text>
+
+      <rect x="561" y="146" width="127" height="34" rx="4" fill="#cbd5e1"/>
+      <text x="624" y="161" text-anchor="middle" fill="#1e293b" font-size="9.2" font-weight="700">內臟 / 細胞外水 ECW</text>
+      <text x="624" y="174" text-anchor="middle" fill="#475569" font-size="8.2">(水腫時會假性灌水 Lean Mass)</text>
+
+      <!-- Left clinical box -->
+      <rect x="12" y="76" width="198" height="104" rx="6" fill="#fdf0ea" stroke="#eb6834"/>
+      <text x="22" y="95" fill="#c2410c" font-size="9.5" font-weight="700">⚠️ 門診最常見 BIA 誤判情境</text>
+      <text x="22" y="113" fill="#334155" font-size="8.6">• 生酮/極低碳前 2 週：耗盡約 400–</text>
+      <text x="22" y="126" fill="#334155" font-size="8.6">  500g 肝醣＋約 1.5 kg 細胞內水，BIA</text>
+      <text x="22" y="139" fill="#334155" font-size="8.6">  電阻升高，立刻被算成「掉肌肉」！</text>
+      <text x="22" y="156" fill="#334155" font-size="8.6">• 運動後充血或餐後喝水 500mL：</text>
+      <text x="22" y="169" fill="#334155" font-size="8.6">  電阻改變，體脂率瞬間波動 1–2%。</text>
+
+      <text x="12" y="197" fill="#64748b" font-size="8.5">概念示意：依據 Look et al. 2025 (PMID: 39996356) 與 Kim &amp; Kim 2026 (PMID: 42722378) 身體組成定義繪製。</text>
+    </svg>
+    <figcaption>
+      <strong>臨床解讀重點：</strong>生物電阻抗分析（BIA，如診所常用的 InBody / Tanita）並非直接看到肌肉或脂肪，而是測量微弱電流通過身體的電阻（R，反映水分）與電抗（Xc，反映細胞膜電容），預設除脂組織含水量恆定約 73% 後代入迴歸公式推算。因此<strong>任何改變水分與肝醣的因素，都會在 BIA 上偽裝成肌肉增減</strong>。
+    </figcaption>
+  </figure>
+
+  <div class="sec-title">
+    <span class="sn">2.2</span>
+    <h3>門診工具比較與「五大實戰判讀指標」：別只看總骨骼肌重！</h3>
+  </div>
+
+  <table>
+    <thead>
+      <tr>
+        <th style="width: 17%;">量測工具</th>
+        <th style="width: 24%;">物理原理與實測標的</th>
+        <th style="width: 31%;">主要誤差來源（門診踩坑點）</th>
+        <th style="width: 28%;">診所最佳定位與標準化條件</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>多頻分段 BIA</strong><br>（如 InBody, Tanita）</td>
+        <td>多頻交流電阻（R）與電抗（Xc）→ 推算 TBW（總水）、FFM、SMM 與相位角（PhA）</td>
+        <td>極易受飲水、進食、運動充血、利尿劑、月經水腫、低碳飲食肝醣排空影響（與 DXA 分段體脂存在系統性差異 <span class="pmid">PMID: 39792218</span>）</td>
+        <td><strong>看「同機長期趨勢」而非單次絕對值！</strong>須固定：晨起空腹（或餐後 ≥3h）、排空膀胱、運動前、室溫靜立後測量 <span class="ev ev-b">EV-B</span>。</td>
+      </tr>
+      <tr>
+        <td><strong>雙能量 X 光（DXA）</strong></td>
+        <td>高低雙能 X 光衰減 → 精準區分脂肪（FM）、骨質（BMC）與瘦體軟組織（Lean Mass）</td>
+        <td>無法區分肌內脂肪浸潤（Myosteatosis）與水腫；把脂肪組織基質水也算進 Lean Mass</td>
+        <td>臨床試驗與醫院診斷黃金參考標準（變異係數 Lean Mass CV &lt;1%），適合每 3–6 個月評估高風險個案與骨密度 <span class="ev ev-a">EV-A</span>。</td>
+      </tr>
+      <tr>
+        <td><strong>MRI / CT 橫斷面</strong></td>
+        <td>直接成像計算大腿／腰大肌體積與<strong>肌內脂肪浸潤率（MFI）</strong>及肌肉密度（SMD）</td>
+        <td>昂貴、耗時（CT 具輻射），僅用於研究或大型醫院既有影像次分析</td>
+        <td>評估<strong>「肌肉品質（Muscle Quality）」</strong>的最高標準；證實 GLP-1/GIP 減重雖減少肌肉體積，但顯著降低肌內油脂 <span class="ev ev-b">EV-B</span> <span class="pmid">PMID: 42764399</span>。</td>
+      </tr>
+      <tr>
+        <td><strong>握力計＋5 次起立＋小腿圍</strong></td>
+        <td>直接測量神經肌肉募集肌力與下肢爆發力／耐力</td>
+        <td>小腿圍在重度肥胖或下肢水腫時會因皮下脂肪過厚而「假性正常」</td>
+        <td><strong>中醫診所零成本必備！</strong>肌力往往比肌肉量更早衰退，且更能預測跌倒與死亡率 <span class="ev ev-a">EV-A</span> <span class="pmid">PMID: 32033882</span>。</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="callout c-pearl">
+    <div class="ct">💡 臨床要點（Clinical Pearl）｜拿到病人的 BIA / DXA 報告，醫師必看的 4 個進階指標</div>
+    <p>
+      <strong>1. 肥胖者千萬別只看「身高校正 ASMI（ASM/身高<sup>2</sup>）」——要看「體重或 BMI 校正肌肉比（SMM/W 或 ASM/BMI）」！</strong><br>
+      肥胖者因為每天扛著龐大體重走路（機械負重效應），其絕對肌肉量往往比瘦子多，算出的 <code>ASM/身高²</code> 常大於 7.0（男）或 5.7（女）而看似「肌肉超標」；但相對於他 95 公斤的體重，這點肌肉根本拉不動身體！因此 <strong>2022 ESPEN/EASO 肌少症肥胖國際共識</strong>明確規定：評估肥胖者必須採用<strong>體重校正骨骼肌比例（SMM/W 或 ALM/W）</strong><span class="ev ev-a">EV-A</span> <span class="pmid">PMID: 35196654</span>；而最新 <strong>AWGS 2025 亞洲共識更新</strong>也正式新增了 <strong>BMI 校正四肢肌肉量（ASM/BMI）</strong>切點 <span class="ev ev-u">EV-U</span> <span class="pmid">PMID: 41188603</span>（轉引自 PMC13561646 核對表）。
+    </p>
+    <p>
+      <strong>2. 相位角（Phase Angle, PhA，50 kHz）——不靠公式推算的「細胞膜健康度與肌肉品質指標」：</strong><br>
+      PhA 直接由電抗與電阻比值算出（arctan(<i>X</i><sub>c</sub> / <i>R</i>) × 180° / π），完全不依賴廠商黑箱體重公式！細胞膜越完整、肌纖維越飽滿、肌內油脂與水腫越少，PhA 越高。Akamatsu 等人研究（n = 1,419）證實 PhA 與肌肉品質獨立正相關，預測亞洲高齡者肌少症之參考切點約為<strong>高齡男性 ≤ 5.04°、高齡女性 ≤ 4.20°</strong>（年輕男 ≤ 5.95°、年輕女 ≤ 5.02°，AUC 0.838–0.882）<span class="ev ev-b">EV-B</span> <span class="pmid">PMID: 34845859</span>；2024 年統合分析（17 項研究，n = 2,710）亦證實 PhA 與肌肉放射密度（低肌內脂肪）呈中度正相關（r = 0.54，分類準確度 AUC = 0.85）<span class="ev ev-u">EV-U</span> <span class="pmid">PMID: 39549478</span>。
+    </p>
+    <p>
+      <strong>3. 細胞外水比（ECW/TBW）：</strong>正常約 <code>0.36–0.39</code>。若 &gt; 0.39–0.40 代表組織水腫或慢性發炎，此時 BIA 顯示的「瘦體組織增加」可能是水腫而非長肌肉！<br>
+      <strong>4. 減重期的「ΔFFM / ΔWeight 流失比」監控：</strong>每次回診計算「本次累計減少的除脂體重 ÷ 累計減少的總體重」。理想護肌減重應控制在 <strong>&lt; 20%–25%</strong>；若超過 30%–35%，代表熱量赤字過猛、蛋白質不足或缺乏阻力訓練，須立即踩煞車調整處方！
+    </p>
+  </div>
+
+  <table>
+    <thead>
+      <tr>
+        <th style="width: 22%;">評估面向</th>
+        <th style="width: 26%;">AWGS 2019 亞洲標準（≥60/65歲）<br><span class="ev ev-u">EV-U</span> <span class="pmid">PMID: 32033882</span></th>
+        <th style="width: 28%;">AWGS 2025 亞洲新共識（擴及中年）<br><span class="ev ev-u">EV-U</span> <span class="pmid">PMID: 41188603</span> / PMC13561646</th>
+        <th style="width: 24%;">ESPEN / EASO 肌少症肥胖共識<br><span class="ev ev-a">EV-A</span> <span class="pmid">PMID: 35196654</span></th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>第一步：篩檢／風險觸發</strong></td>
+        <td>小腿圍：男 &lt;34 cm、女 &lt;33 cm；或 SARC-F ≥4、SARC-CalF ≥11</td>
+        <td>整合 WHO ICOPE 生命歷程肌肉健康推廣，<strong>提前至 50–64 歲中年族群篩檢</strong></td>
+        <td>BMI 或腰圍達肥胖標準（亞洲 BMI ≥25 或 ≥27 kg/m<sup>2</sup>）<strong>合併</strong>肌少臨床風險／問卷陽性</td>
+      </tr>
+      <tr>
+        <td><strong>第二步：肌力評估（優先）</strong></td>
+        <td>握力：<strong>男 &lt;28 kg、女 &lt;18 kg</strong></td>
+        <td>≥65 歲：男 &lt;28 kg、女 &lt;18 kg<br><strong>50–64 歲：男 &lt;34 kg、女 &lt;20 kg</strong></td>
+        <td>握力下降或<strong>5 次坐站測試（5-CST）延長</strong>、膝伸展肌力不足（先測功能再測組成！）</td>
+      </tr>
+      <tr>
+        <td><strong>第三步：肌肉量切點</strong></td>
+        <td>身高校正 ASMI (ASM/ht<sup>2</sup>)：<br>• DXA：男 &lt;7.0、女 &lt;5.4 kg/m<sup>2</sup><br>• BIA：<strong>男 &lt;7.0、女 &lt;5.7 kg/m<sup>2</sup></strong></td>
+        <td>除保留身高校正（50–64 歲 BIA 男 &lt;7.6、女 &lt;5.7）外，<strong>新增 ASM/BMI 切點（適合肥胖者）</strong>：<br>• ≥65 歲 BIA：男 &lt;0.83、女 &lt;0.57<br>• 50–64 歲 BIA：男 &lt;0.90、女 &lt;0.63</td>
+        <td>體重百分比提升之<strong>高體脂率（FM%）</strong> ＋ <strong>體重校正低肌肉比（SMM/W 或 ALM/W 低於族群切點）</strong><br>分期：Stage I 無併發症 / Stage II 合併代謝或功能障礙</td>
+      </tr>
+      <tr>
+        <td><strong>體能表現定位</strong></td>
+        <td>6 公尺步速 &lt;1.0 m/s、5 次坐站 ≥12 秒、或 SPPB ≤9 分（作為診斷條件之一）</td>
+        <td>診斷簡化為「低肌肉量＋低肌力並存」；體能表現改列為<strong>嚴重度與療效追蹤結果指標</strong></td>
+        <td>用於臨床功能分期（Stage II）與治療成效追蹤</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="callout c-say">
+    <div class="ct">💬 對病人可以直接這樣講（破除 InBody 焦慮的白話解釋）</div>
+    <p>
+      「量這台體脂計（InBody）有兩個秘密一定要知道：第一，它是用微弱電流測水分來算肌肉的，所以你剛開始少吃澱粉的前兩個禮拜，身體排掉肝醣跟水，機器會誤以為你『掉了 1、2 公斤肌肉』，先不用嚇自己，我們看<strong>連續一到三個月固定空腹量的趨勢</strong>才準；第二，有份量的人因為天天背著體重走路，機器單看肌肉公斤數常常顯示『標準甚至偏高』，但那就像<strong>拿小客車的引擎去拉大卡車</strong>，比例還是不夠！所以我們還會幫你測<strong>握力跟坐站速度</strong>，確定你的肌肉是真有力氣，不是只有虛胖的重量。」
+    </p>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- PART III: 減重成敗與肌肉代謝運作                                      -->
+  <!-- ===================================================================== -->
+  <div class="page-break"></div>
+
+  <div class="part-header part-3">
+    <div class="pk">PART III · WEIGHT LOSS SUCCESS, FAILURE &amp; METABOLIC MECHANISMS</div>
+    <h2>減重成功與失敗為何總跟肌肉有關？從 GLP-1 瘦體流失到復胖的雙重陷阱</h2>
+    <p>為什麼減得越快、停藥或恢復飲食後反彈越兇？串聯 Forbes 四分之一法則、代謝適應（Adaptive Thermogenesis）與補償性增脂（Collateral Fattening）。</p>
+  </div>
+
+  <div class="sec-title">
+    <span class="sn">3.1</span>
+    <h3>「四分之一除脂體重法則（Quarter FFM Rule）」與 GLP-1 時代的身體組成真相</h3>
+  </div>
+
+  <p>
+    Heymsfield 等人回顧近百年熱量限制研究指出一條經典經驗法則——<strong>「Quarter FFM Rule（四分之一法則）」</strong>：在未刻意結合高強度阻力訓練與高蛋白飲食的單純減重中，每減掉 1 公斤體重，平均約有 <strong>25%（四分之一）來自除脂體重（ΔFFM / ΔWeight ≈ 0.25）</strong>，其餘 75% 為脂肪 <span class="ev ev-a">EV-A</span> <span class="pmid">PMID: 24447775</span>（PMC3970209 全文核對）。然而這個比例並非固定常數：<strong>起始體脂越低的人（例如微胖泡芙族女性）、熱量赤字越極端（斷食／極低熱量飲食）、年齡越大或完全久坐不動者，瘦體流失占比可飆升至 35%–50%！</strong>
+  </p>
+  <p>
+    近年高效能腸泌素減重藥物（Incretin-based therapies，如 Semaglutide、Tirzepatide）能創造過去只有減重手術才達得到的 15%–22% 減重幅度，但也引發學界對「藥物性肌少症」的高度關注。把目前已發表之關鍵 DXA 與 MRI 次分析放在同一張量尺上嚴格核對 <span class="ev ev-a">EV-A</span> <span class="pmid">PMID: 39996356</span> <span class="pmid">PMID: 42722378</span>：
+  </p>
+
+  <figure>
+    <div class="fig-head">
+      <span class="fig-num">FIGURE 3 · WEIGHT LOSS PARTITIONING ACROSS INTERVENTIONS</span>
+      <span class="fig-title">不同減重方式下「脂肪減少 vs. 瘦體軟組織流失」之結構占比與絕對量對照</span>
+    </div>
+    <svg viewBox="0 0 700 245" xmlns="http://www.w3.org/2000/svg" aria-label="不同減重介入之脂肪與瘦體流失比例比較圖">
+      <rect x="0" y="0" width="700" height="245" fill="#ffffff"/>
+      <!-- Legend -->
+      <rect x="14" y="8" width="12" height="12" rx="2" fill="#2a78d6"/>
+      <text x="31" y="18" fill="#141e2e" font-size="9.5" font-weight="700">脂肪減少占比 (Fat Mass Loss %)</text>
+      <rect x="215" y="8" width="12" height="12" rx="2" fill="#eb6834"/>
+      <text x="232" y="18" fill="#141e2e" font-size="9.5" font-weight="700">瘦體軟組織流失占比 (Lean Mass Loss %)</text>
+      <rect x="455" y="8" width="12" height="12" rx="2" fill="#1baf7a"/>
+      <text x="472" y="18" fill="#141e2e" font-size="9.5" font-weight="700">瘦體淨增加 (逆勢增肌)</text>
+
+      <!-- Row 1: STEP 1 Semaglutide 2.4mg (68w, DXA n=140) -->
+      <text x="14" y="47" fill="#141e2e" font-size="9.8" font-weight="700">Semaglutide 2.4mg (STEP 1 DXA, 68週)</text>
+      <text x="14" y="60" fill="#64748b" font-size="8.3">總減重 -15.0%｜脂肪 -10.4 kg vs 瘦體 -6.9 kg*</text>
+      <!-- 60% fat = 192px, 40% lean = 128px (total 320px width starting at x=245) -->
+      <rect x="245" y="37" width="192" height="24" rx="3" fill="#2a78d6"/>
+      <rect x="437" y="37" width="128" height="24" rx="3" fill="#eb6834"/>
+      <text x="341" y="53" text-anchor="middle" fill="#ffffff" font-size="9.5" font-weight="700">脂肪 ~60% (-10.4 kg)</text>
+      <text x="501" y="53" text-anchor="middle" fill="#ffffff" font-size="9.5" font-weight="700">瘦體 ~40% (-6.9 kg)</text>
+      <text x="573" y="53" fill="#334155" font-size="8.5">相對瘦體占體重比仍 +3.0%</text>
+
+      <!-- Row 2: SURMOUNT-1 Tirzepatide (72w, DXA n=160) -->
+      <text x="14" y="87" fill="#141e2e" font-size="9.8" font-weight="700">Tirzepatide 5/10/15mg (SURMOUNT-1, 72週)</text>
+      <text x="14" y="100" fill="#64748b" font-size="8.3">總減重 -21.3%｜脂肪 -15.9 kg vs 瘦體 -5.6 kg</text>
+      <!-- 74% fat = 237px, 26% lean = 83px -->
+      <rect x="245" y="77" width="237" height="24" rx="3" fill="#2a78d6"/>
+      <rect x="482" y="77" width="83" height="24" rx="3" fill="#eb6834"/>
+      <text x="363" y="93" text-anchor="middle" fill="#ffffff" font-size="9.5" font-weight="700">脂肪 74% (-15.9 kg / -33.9%)</text>
+      <text x="523" y="93" text-anchor="middle" fill="#ffffff" font-size="9.2" font-weight="700">瘦體 26%</text>
+      <text x="573" y="93" fill="#334155" font-size="8.5">符合 1/4 法則，但絕對值達 -5.6 kg</text>
+
+      <!-- Row 3: LITOE Diet + Aerobic Only (26w, n=40) -->
+      <text x="14" y="127" fill="#141e2e" font-size="9.8" font-weight="700">飲食控制 ＋ 純有氧運動 (LITOE, 6個月)</text>
+      <text x="14" y="140" fill="#64748b" font-size="8.3">高齡肥胖 n=40｜總減重 -9.0 kg (-9%)</text>
+      <!-- Fat -6.3kg (70%), Lean -2.7kg (30%) -> 224px vs 96px -->
+      <rect x="245" y="117" width="224" height="24" rx="3" fill="#2a78d6"/>
+      <rect x="469" y="117" width="96" height="24" rx="3" fill="#eb6834"/>
+      <text x="357" y="133" text-anchor="middle" fill="#ffffff" font-size="9.5" font-weight="700">脂肪 70% (-6.3 kg)</text>
+      <text x="517" y="133" text-anchor="middle" fill="#ffffff" font-size="9.2" font-weight="700">瘦體 30% (-2.7kg)</text>
+      <text x="573" y="133" fill="#b91c1c" font-size="8.5" font-weight="700">髖部骨密度同步掉 -2.7%！</text>
+
+      <!-- Row 4: LITOE Diet + Resistance Training (26w, n=40) -->
+      <text x="14" y="167" fill="#141e2e" font-size="9.8" font-weight="700">飲食控制 ＋ 阻力重訓 (LITOE, 6個月)</text>
+      <text x="14" y="180" fill="#64748b" font-size="8.3">高齡肥胖 n=40｜總減重 -8.5 kg (-9%)</text>
+      <!-- Fat -7.3kg (88% of tissue loss), Lean -1.0kg (12% of tissue loss) -> 282px vs 38px -->
+      <rect x="245" y="157" width="282" height="24" rx="3" fill="#2a78d6"/>
+      <rect x="527" y="157" width="38" height="24" rx="3" fill="#eb6834"/>
+      <text x="386" y="173" text-anchor="middle" fill="#ffffff" font-size="9.5" font-weight="700">脂肪 88% (-7.3 kg)</text>
+      <text x="546" y="173" text-anchor="middle" fill="#ffffff" font-size="8.5" font-weight="700">12%</text>
+      <text x="573" y="173" fill="#15803d" font-size="8.5" font-weight="700">瘦體僅 -1.0 kg，肌力反增 +19%！</text>
+
+      <!-- Row 5: Longland High Protein 2.4g/kg + Intense RT/HIIT (4w, 40% deficit) -->
+      <text x="14" y="207" fill="#141e2e" font-size="9.8" font-weight="700">高蛋白 2.4g/kg ＋ 高強度重訓/間歇 (4週)</text>
+      <text x="14" y="220" fill="#64748b" font-size="8.3">40% 劇烈熱量赤字 (Longland 2016, 僅摘要核實)</text>
+      <rect x="245" y="197" width="265" height="24" rx="3" fill="#2a78d6"/>
+      <rect x="512" y="197" width="53" height="24" rx="3" fill="#1baf7a" stroke="#047857" stroke-dasharray="3,2"/>
+      <text x="377" y="213" text-anchor="middle" fill="#ffffff" font-size="9.5" font-weight="700">純減脂 -4.8 kg</text>
+      <text x="538" y="213" text-anchor="middle" fill="#ffffff" font-size="8.5" font-weight="700">+1.2kg</text>
+      <text x="573" y="213" fill="#15803d" font-size="8.5" font-weight="700">瘦體逆勢 +1.2 kg (四室模型)*</text>
+
+      <text x="14" y="239" fill="#64748b" font-size="8.1">*量級對照說明：各研究介入週數（4–72週）與族群不同，不可直接比較總減重公斤數，圖中重點為「負能量平衡下之組織分配比例（Partitioning）」。</text>
+    </svg>
+    <figcaption>
+      <strong>資料來源核對：</strong>① STEP 1 DXA 次分析（Wilding et al. <em>J Endocr Soc</em> 2021, PMCID: PMC8089287 會議摘要；絕對公斤數 -10.4 kg vs -6.9 kg 對照 Kim &amp; Kim 2026 <span class="pmid">PMID: 42722378</span> PMC13561646 表 2，NEJM 主論文全文列入待調閱 <span class="ev ev-u">EV-U</span>）；② SURMOUNT-1 DXA 次分析（Look et al. <em>Diabetes Obes Metab</em> 2025, <span class="pmid">PMID: 39996356</span>, PMC11965027 全文核對 <span class="ev ev-a">EV-A</span>）；③ LITOE 試驗（Villareal et al. <em>NEJM</em> 2017, <span class="pmid">PMID: 28514618</span>, PMC5552187 全文表 2 核對 <span class="ev ev-a">EV-A</span>）；④ Longland et al. <em>Am J Clin Nutr</em> 2016 (<span class="pmid">PMID: 26817506</span> 摘要核對，虛線框標示全文待調閱 <span class="ev ev-u">EV-U</span>)。
+    </figcaption>
+  </figure>
+
+  <div class="callout c-new">
+    <div class="ct">✦ 2025–2026 實證新知｜腸泌素藥物掉的 Lean Mass 全是壞事嗎？關鍵在「基準肌肉本錢」與「停藥後」！</div>
+    <p>
+      公正解讀最新實證：在 SURMOUNT-1（72 週減重 21.3%，瘦體流失占 26%，約 -5.6 kg）與 STEP UP 72 週 MRI 次分析（<span class="pmid">PMID: 42764399</span>）中，雖然絕對瘦體量與大腿肌肉體積減少，但<strong>大腿肌內脂肪浸潤（Muscle Fat Infiltration）顯著下降 0.92 個百分點（p = 0.001）</strong>，代表「五花肉變回瘦肉（肌肉品質改善）」，且年輕與中年受試者的自我報告身體功能與 30 秒坐站次數在用藥期間並未惡化 <span class="ev ev-b">EV-B</span>。<strong>真正的臨床危機有兩個：</strong>① <strong>原本肌肉儲備就偏低的中高齡者或泡芙族</strong>，一口氣掉 5–7 公斤瘦體會直接跌破肌少症門檻；② <strong>一旦停藥而沒有運動習慣保護，復胖長回來的幾乎全是脂肪！</strong>在 STEP 1 停藥延伸試驗（n = 327）中，停用 Semaglutide 僅 1 年，受試者便<strong>復胖回原本減去體重的三分之二（平均減 17.3% → 回彈 +11.6 個百分點）</strong>，心血管代謝指標亦退回原點 <span class="ev ev-a">EV-A</span> <span class="pmid">PMID: 35441470</span>（PMC9542252 全文核對）。
+    </p>
+  </div>
+
+  <div class="sec-title">
+    <span class="sn">3.2</span>
+    <h3>復胖與溜溜球效應（Yo-Yo Dieting）的兩大生理黑手：代謝適應 ＋ 補償性增脂</h3>
+  </div>
+
+  <p>
+    為什麼門診病人「第一次少吃瘦很快，第二次少吃瘦不動，第三次恢復吃飯卻比減肥前更胖」？現代能量恆定生理學已釐清兩條緊密交織的致病機轉：
+  </p>
+
+  <h4 class="subhead">機轉一：持久性代謝適應（Persistent Metabolic Adaptation / Adaptive Thermogenesis）</h4>
+  <p>
+    當體重下降時，能量消耗減少原本是合理的（因為身體變小了）；但<strong>「代謝適應」指的是：實際測得的靜息代謝率（RMR），比根據新體重、新除脂體重（FFM）與年齡所預測的數值還要額外低上一大截！</strong>Fothergill 與美國 NIH 代謝專家 Kevin Hall 追蹤《減重達人（The Biggest Loser）》14 名重度肥胖參賽者長達 6 年 <span class="ev ev-b">EV-B</span> <span class="pmid">PMID: 27136388</span>（PMC4989512 全文表 1 核對）：
+  </p>
+  <ul>
+    <li><strong>30 週極限減重期末</strong>：平均體重由 <code>148.9 kg</code> 降至 <code>90.6 kg</code>（狂減 58.3 kg，其中 FFM 減少 11.1 kg），實測 RMR 由 <code>2,607 kcal/d</code> 暴跌至 <code>1,996 kcal/d</code>（比新身體組成預測值 2,272 kcal/d 還額外少了 <strong><code>-275 kcal/day</code></strong> 的代謝適應，伴隨游離 T<sub>3</sub> 顯著下降）。</li>
+    <li><strong>6 年後追蹤的震撼發現</strong>：14 人平均復胖了 <code>41.0 kg</code>（體重回到 131.6 kg），但他們的實測 RMR 不但沒有隨體重回升，反而停留在 <strong><code>1,903 kcal/day</code></strong>——代謝適應惡化至 <strong><code>-499 ± 207 kcal/day</code></strong>（p &lt; 0.0001），相當於每天憑空比同等體型的人少燒一頓便當的熱量！</li>
+  </ul>
+
+  <h4 class="subhead">機轉二：瘦體赤字驅動過食與「補償性增脂（Collateral Fattening / Fat Overshoot）」</h4>
+  <p>
+    瑞士生理學家 Dulloo 等人整合明尼蘇達半飢餓實驗與現代減重恢復研究，提出著名的<strong>「身體組成自我調節與補償性增脂模型（Collateral Fattening）」</strong><span class="ev ev-b">EV-B</span> <span class="pmid">PMID: 29559726</span>（PMC5945583 全文核對）：人體大腦下視丘不僅偵測脂肪存量（Leptin 瘦素訊號），更存在一條<strong>「除脂瘦體赤字回饋軸（Proteostatic / Lean-deficit drive to eat）」</strong>——只要骨骼肌與除脂組織尚未補回減重前的基準線，大腦就會持續發出強烈的補償性飢餓與覓食訊號（Hyperphagia）！由於在缺乏阻力運動與足量蛋白質的現代高熱量飲食環境下，<strong>脂肪回填的速度遠快於肌肉合成的速度（時間去同步化 Temporal Desynchronization）</strong>，當脂肪早已 100% 復原時，肌肉卻只補回一半，於是飢餓感拒絕關閉，逼迫人繼續進食直到肌肉補滿為止，最終導致<strong>「脂肪超調（Fat Overshoot）」——體重回到原點甚至更重，但體脂率比減肥前更高、肌肉比例更低！</strong>尤其<strong>原本體重接近正常卻盲目節食的年輕女性（泡芙族）</strong>，發生脂肪超調的幅度比真正重度肥胖者還要嚴重 <span class="ev ev-b">EV-B</span> <span class="pmid">PMID: 29559726</span>。
+  </p>
+
+  <figure>
+    <div class="fig-head">
+      <span class="fig-num">FIGURE 4 · COLLATERAL FATTENING &amp; FAT OVERSHOOT MECHANISM</span>
+      <span class="fig-title">為什麼盲目節食會「越減越肥」？Dulloo 瘦體赤字驅動補償性過食與脂肪超調路徑圖</span>
+    </div>
+    <svg viewBox="0 0 700 210" xmlns="http://www.w3.org/2000/svg" aria-label="補償性增脂與脂肪超調機轉圖">
+      <rect x="0" y="0" width="700" height="210" fill="#ffffff"/>
+
+      <!-- Left: Time-course curve of Fat vs FFM recovery -->
+      <text x="14" y="18" fill="#141e2e" font-size="10.5" font-weight="700">A. 節食後恢復進食之「脂肪 vs. 肌肉」復原時間差（概念曲線）</text>
+      <!-- Axes -->
+      <line x1="48" y1="32" x2="48" y2="178" stroke="#475569" stroke-width="1.2"/>
+      <line x1="48" y1="178" x2="385" y2="178" stroke="#475569" stroke-width="1.2"/>
+      <!-- 100% baseline dashed line -->
+      <line x1="48" y1="82" x2="385" y2="82" stroke="#64748b" stroke-width="1" stroke-dasharray="4,3"/>
+      <text x="43" y="85" text-anchor="end" fill="#141e2e" font-size="8.5" font-weight="700">100%</text>
+      <text x="43" y="46" text-anchor="end" fill="#c2410c" font-size="8.5" font-weight="700">&gt;120%</text>
+      <text x="43" y="152" text-anchor="end" fill="#64748b" font-size="8.5">節食谷底</text>
+
+      <!-- Shaded hyperphagia zone -->
+      <rect x="215" y="34" width="125" height="143" fill="#fdf0ea" opacity="0.85"/>
+      <text x="277" y="170" text-anchor="middle" fill="#c2410c" font-size="8.5" font-weight="700">▲ 補償性增脂區 (Fat Overshoot)</text>
+
+      <!-- Fat Mass Curve (Orange): drops from 82 to 150 at x=120, recovers 100% (y=82) fast at x=215, overshoots to y=44 at x=340 -->
+      <path d="M 55 82 L 120 150 C 155 150, 185 100, 215 82 C 250 60, 295 45, 340 44 L 375 46" fill="none" stroke="#eb6834" stroke-width="2.6"/>
+      <circle cx="215" cy="82" r="4" fill="#eb6834"/>
+      <circle cx="340" cy="44" r="4.5" fill="#c2410c"/>
+      <text x="340" y="33" text-anchor="middle" fill="#c2410c" font-size="8.8" font-weight="700">體脂超調飆破減重前！</text>
+
+      <!-- Lean Mass / FFM Curve (Blue): drops from 82 to 136 at x=120, recovers slowly, only reaches y=82 at x=340 -->
+      <path d="M 55 82 L 120 136 C 175 132, 255 104, 340 82 L 375 82" fill="none" stroke="#2a78d6" stroke-width="2.6"/>
+      <circle cx="215" cy="112" r="4" fill="#2a78d6"/>
+      <circle cx="340" cy="82" r="4" fill="#2a78d6"/>
+      <text x="275" y="116" fill="#1e3a8a" font-size="8.6" font-weight="700">瘦體（肌肉）尚未補滿</text>
+      <text x="275" y="128" fill="#1e3a8a" font-size="8.2">→ 持續發出強烈飢餓訊號！</text>
+
+      <!-- Phase labels -->
+      <text x="88" y="193" text-anchor="middle" fill="#475569" font-size="8.5">極端節食期</text>
+      <text x="168" y="193" text-anchor="middle" fill="#475569" font-size="8.5">初期復胖</text>
+      <text x="277" y="193" text-anchor="middle" fill="#c2410c" font-size="8.5" font-weight="700">肌肉赤字逼迫過食期</text>
+      <text x="360" y="193" text-anchor="middle" fill="#475569" font-size="8.5">新平衡</text>
+
+      <!-- Right: Causal Flowchart -->
+      <text x="405" y="18" fill="#141e2e" font-size="10.5" font-weight="700">B. 臨床因果鏈：為何「掉肌肉＝預約復胖」</text>
+
+      <rect x="405" y="30" width="280" height="34" rx="5" fill="#fff5f5" stroke="#fca5a5"/>
+      <text x="545" y="45" text-anchor="middle" fill="#991b1b" font-size="9.3" font-weight="700">1. 極低熱量節食 / 單靠抑制食慾藥物無運動</text>
+      <text x="545" y="58" text-anchor="middle" fill="#475569" font-size="8.3">同時流失脂肪（FM ↓）與大量骨骼肌（FFM ↓）</text>
+
+      <line x1="545" y1="64" x2="545" y2="76" stroke="#eb6834" stroke-width="1.8"/>
+      <polygon points="541,75 549,75 545,81" fill="#eb6834"/>
+
+      <rect x="405" y="82" width="280" height="36" rx="5" fill="#fef7e6" stroke="#fcd34d"/>
+      <text x="545" y="97" text-anchor="middle" fill="#78350f" font-size="9.3" font-weight="700">2. 雙重飢餓引擎啟動 ＋ 適應性產熱抑制</text>
+      <text x="545" y="111" text-anchor="middle" fill="#475569" font-size="8.3">脂肪記憶降低耗能 ＋「瘦體赤字」強烈刺激下視丘食慾</text>
+
+      <line x1="545" y1="118" x2="545" y2="130" stroke="#eb6834" stroke-width="1.8"/>
+      <polygon points="541,129 549,129 545,135" fill="#eb6834"/>
+
+      <rect x="405" y="136" width="280" height="56" rx="5" fill="#162235"/>
+      <text x="545" y="153" text-anchor="middle" fill="#fbbf24" font-size="9.5" font-weight="700">3. 復原速度不對稱 → 演變為「肌少症肥胖」</text>
+      <text x="545" y="168" text-anchor="middle" fill="#e2e8f0" font-size="8.4">脂肪已 100% 補滿，但因缺乏重訓刺激，肌肉仍未長回，</text>
+      <text x="545" y="181" text-anchor="middle" fill="#6ee7b7" font-size="8.4" font-weight="700">解法：減重第一天就鎖住 FFM，從源頭切斷瘦體赤字！</text>
+    </svg>
+    <figcaption>
+      <strong>資料來源：</strong>依據 Dulloo AG, Miles-Chan JL, Schutz Y. <em>Eur J Clin Nutr</em> 2018 (<span class="pmid">PMID: 29559726</span>, PMCID: PMC5945583，全文核對 <span class="ev ev-b">EV-B</span>) 重繪之概念機轉圖。
+    </figcaption>
+  </figure>
+
+  <div class="callout c-say">
+    <div class="ct">💬 對病人可以直接這樣講（解釋為什麼「餓瘦的一定加倍胖回來」）</div>
+    <p>
+      「很多人以為復胖是因為自己意志力不夠、嘴饞，其實<strong>科學證實是『掉肌肉』在逼大腦狂吃！</strong>我們大腦裡有一個保護生命的警報器，只要發現你減肥把肌肉餓掉了，就算後來肥油已經長回來，只要肌肉還沒補齊，大腦就會一直覺得你還在鬧飢荒，拼命叫你找高熱量的東西吃，直到肌肉慢慢補回來為止——但那時候脂肪早就超過原本的體重了！這就是為什麼每次靠餓肚子減肥，最後都會越來越難瘦、越來越『泡芙』。<strong>守住肌肉，就是幫大腦關掉復胖的飢餓警報！</strong>」
+    </p>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- PART IV: 臨床介入處方（運動＋蛋白質＋藥物停藥防禦）                    -->
+  <!-- ===================================================================== -->
+  <div class="page-break"></div>
+
+  <div class="part-header part-4">
+    <div class="pk">PART IV · EVIDENCE-BASED MUSCLE PRESERVATION PRESCRIPTION</div>
+    <h2>臨床護肌減脂黃金處方：有氧 vs. 重訓、蛋白質 1.6 g/kg 折點與停藥防禦</h2>
+    <p>光走步機救不了流失的肌肉與骨質！用三項頂級臨床試驗數據，建立診所可執行的運動與營養處方。</p>
+  </div>
+
+  <div class="sec-title">
+    <span class="sn">4.1</span>
+    <h3>運動處方實證：為什麼「純有氧」擋不住肌肉與骨質流失，必須加入阻力訓練？</h3>
+  </div>
+
+  <p>
+    許多減重病人一聽到要運動，直覺就是「每天去公園快走一萬步或慢跑」。有氧運動對心肺耐力（VO<sub>2peak</sub>）與內臟脂肪氧化極有價值，但<strong>對抗負能量平衡下的肌蛋白分解，唯一不可取代的訊號是「機械張力（Mechanical Tension → mTORC1 活化）」</strong>。Villareal 等人發表於《新英格蘭醫學期刊（NEJM）》的里程碑式 <strong>LITOE 隨機對照試驗</strong>（n = 160 名高齡肥胖者，平均 70 歲、BMI ~36 kg/m<sup>2</sup>，隨機分派至控制組，或相同飲食減重搭配「純有氧」「純阻力重訓」「有氧＋阻力合併」持續 6 個月）給出了最清晰的定量答案 <span class="ev ev-a">EV-A</span> <span class="pmid">PMID: 28514618</span>（PMC5552187 全文表 2 核對）：
+  </p>
+
+  <table>
+    <thead>
+      <tr>
+        <th style="width: 26%;">LITOE 試驗 6 個月終點指標<br>（Villareal et al., <em>NEJM</em> 2017）</th>
+        <th class="r" style="width: 17%;">控制組<br>（無減重無運動）</th>
+        <th class="r" style="width: 19%;">飲食減重＋純有氧<br>（Aerobic, n=40）</th>
+        <th class="r" style="width: 19%;">飲食減重＋純重訓<br>（Resistance, n=40）</th>
+        <th class="r" style="width: 19%;">飲食減重＋有氧重訓<br>（Combined, n=40）</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>總體重變化 (kg / %)</strong></td>
+        <td class="r">-0.9 kg (-1%)</td>
+        <td class="r">-9.0 kg (-9%)</td>
+        <td class="r">-8.5 kg (-9%)</td>
+        <td class="r">-8.5 kg (-9%)</td>
+      </tr>
+      <tr>
+        <td><strong>脂肪質量變化 Fat Mass (kg)</strong></td>
+        <td class="r">-0.9 kg</td>
+        <td class="r">-6.3 kg</td>
+        <td class="r" style="color:#15803d;font-weight:700;">-7.3 kg</td>
+        <td class="r" style="color:#15803d;font-weight:700;">-7.0 kg</td>
+      </tr>
+      <tr>
+        <td><strong>瘦體組織變化 Lean Mass (kg / %)</strong></td>
+        <td class="r">0.0 kg (0%)</td>
+        <td class="r" style="color:#b91c1c;font-weight:700;">-2.7 kg (-5%)</td>
+        <td class="r" style="color:#15803d;font-weight:700;">-1.0 kg (-2%)</td>
+        <td class="r" style="color:#1d4ed8;font-weight:700;">-1.7 kg (-3%)</td>
+      </tr>
+      <tr>
+        <td><strong>大腿肌肉體積變化 MRI (cm<sup>3</sup>)</strong></td>
+        <td class="r">+10 cm<sup>3</sup></td>
+        <td class="r" style="color:#b91c1c;font-weight:700;">-77 cm<sup>3</sup></td>
+        <td class="r" style="color:#15803d;font-weight:700;">-23 cm<sup>3</sup></td>
+        <td class="r">-40 cm<sup>3</sup></td>
+      </tr>
+      <tr>
+        <td><strong>全髖部骨密度變化 BMD (%)</strong></td>
+        <td class="r">+0.4%</td>
+        <td class="r" style="color:#b91c1c;font-weight:700;">-2.7% (-0.027)</td>
+        <td class="r" style="color:#15803d;font-weight:700;">-0.5% (無顯著流失)</td>
+        <td class="r">-1.4% (-0.014)</td>
+      </tr>
+      <tr>
+        <td><strong>全身總肌力變化 1RM (kg / %)</strong></td>
+        <td class="r">+2 kg (+1%)</td>
+        <td class="r">+5 kg (+4%)</td>
+        <td class="r" style="color:#15803d;font-weight:700;">+49 kg (+19%)</td>
+        <td class="r" style="color:#15803d;font-weight:700;">+48 kg (+18%)</td>
+      </tr>
+      <tr>
+        <td><strong>身體功能分數 PPT 提升 (%)</strong></td>
+        <td class="r">+1.0 分 (+4%)</td>
+        <td class="r">+3.9 分 (+14%)</td>
+        <td class="r">+3.9 分 (+14%)</td>
+        <td class="r" style="background:#ecfdf5;color:#14532d;font-weight:800;">+5.5 分 (+21% 最佳)</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <p>
+    <strong>臨床震撼啟示：</strong>三組減掉的總體重一模一樣（都是 9%，約 8.5–9.0 kg），但「純有氧組」多掉了近 3 倍的瘦體組織與大腿肌肉，且髖部骨密度掉了 2.7%；反觀<strong>「有氧＋阻力合併訓練」同時拿到了心肺有氧（VO<sub>2peak</sub> +17%）、肌力暴增（+18%）與最高身體功能進步（+21%）的三冠王！</strong>此外，在丹麥 <strong>S-LiTE 隨機對照試驗</strong>（Lundgren et al. <em>NEJM</em> 2021 <span class="pmid">PMID: 33951361</span> <span class="ev ev-u">EV-U</span>）及其 <strong>停藥後 1 年追蹤研究</strong>（Jensen et al. <em>EClinicalMedicine</em> 2024 <span class="pmid">PMID: 38544798</span>，PMC10965408 全文核對 <span class="ev ev-a">EV-A</span>）中，先以低熱量飲食減重 13.1 kg 後：<strong>「GLP-1（Liraglutide）＋監督運動」組在治療期減去兩倍於單獨用藥的體脂率（-3.9% vs -1.9%），且在全面停藥 1 年後，曾結合運動組比單獨用藥組少復胖 5.1 kg（體脂率低 2.3 個百分點），維持 ≥10% 減重成果的勝算高達單獨用藥組的 4.2 倍（OR = 4.2，95% CI 1.6–10.8）！</strong>
+  </p>
+
+  <div class="sec-title">
+    <span class="sn">4.2</span>
+    <h3>營養處方實證：蛋白質攝取的「1.62 g/kg/day 折點」與高齡同化阻抗</h3>
+  </div>
+
+  <p>
+    一般成人每日建議攝取量（RDA）<code>0.8 g/kg/day</code> 僅是「在熱量平衡下避免氮負平衡缺乏症的最低底線」，絕非「減重熱量赤字下守住肌肉的最佳劑量」！Morton 與 Phillips 等人統合全球 <strong>49 項隨機對照試驗（共 1,863 名受試者）</strong>進行雙階段折點迴歸（Two-phase breakpoint analysis）發現：在配合阻力訓練下，蛋白質補充顯著提升除脂體重（FFM +0.30 kg）、肌纖維橫斷面積與最大肌力（1RM +2.49 kg），而<strong>總蛋白質攝取效益在每日 <code>1.62 g/kg/day</code> 達到高原折點（Breakpoint，95% CI 上限約至 2.2 g/kg/day）</strong><span class="ev ev-a">EV-A</span> <span class="pmid">PMID: 28698222</span>（PMC5867436 全文核對）。若處於劇烈熱量赤字（如減少 40% 熱量）且合併高訓練量，Longland 等人試驗顯示提高至 <code>2.4 g/kg/day</code> 比 <code>1.2 g/kg/day</code> 更能逆勢增加瘦體（+1.2 kg vs +0.1 kg）並減去更多脂肪（-4.8 kg vs -3.5 kg）<span class="ev ev-u">EV-U</span> <span class="pmid">PMID: 26817506</span>。
+  </p>
+
+  <figure>
+    <div class="fig-head">
+      <span class="fig-num">FIGURE 5 · PROTEIN DOSE-RESPONSE BREAKPOINT &amp; CLINICAL TARGETS</span>
+      <span class="fig-title">蛋白質攝取量對除脂體重增益之雙階段折點曲線（Morton 2018）與門診分層建議區間</span>
+    </div>
+    <svg viewBox="0 0 700 185" xmlns="http://www.w3.org/2000/svg" aria-label="蛋白質攝取折點與門診建議圖">
+      <rect x="0" y="0" width="700" height="185" fill="#ffffff"/>
+      <!-- Left chart: Breakpoint curve -->
+      <line x1="56" y1="22" x2="56" y2="146" stroke="#475569" stroke-width="1.2"/>
+      <line x1="56" y1="146" x2="410" y2="146" stroke="#475569" stroke-width="1.2"/>
+      <text x="20" y="88" fill="#334155" font-size="9" transform="rotate(-90 20,88)" text-anchor="middle">阻力訓練下 FFM 保護/增益效益</text>
+
+      <!-- Highlight optimal clinical zone (1.2 to 1.62 g/kg) -->
+      <rect x="176" y="24" width="110" height="121" fill="#e8f8f2"/>
+      <text x="231" y="38" text-anchor="middle" fill="#047857" font-size="8.8" font-weight="700">減重門診黃金區間</text>
+      <text x="231" y="50" text-anchor="middle" fill="#047857" font-size="8.3">(1.2 – 1.6 g/kg/day)</text>
+
+      <!-- X-axis ticks: 0.8 at x=95, 1.2 at x=176, 1.62 at x=262, 2.2 at x=375 -->
+      <line x1="95" y1="146" x2="95" y2="151" stroke="#475569"/>
+      <text x="95" y="163" text-anchor="middle" fill="#b91c1c" font-size="9" font-weight="700" font-family="monospace">0.8</text>
+      <text x="95" y="175" text-anchor="middle" fill="#b91c1c" font-size="8">最低 RDA</text>
+
+      <line x1="176" y1="146" x2="176" y2="151" stroke="#475569"/>
+      <text x="176" y="163" text-anchor="middle" fill="#334155" font-size="9" font-family="monospace">1.2</text>
+
+      <line x1="262" y1="24" x2="262" y2="151" stroke="#1baf7a" stroke-width="1.5" stroke-dasharray="4,3"/>
+      <text x="262" y="163" text-anchor="middle" fill="#047857" font-size="9.5" font-weight="700" font-family="monospace">1.62</text>
+      <text x="262" y="175" text-anchor="middle" fill="#047857" font-size="8" font-weight="700">高原折點</text>
+
+      <line x1="375" y1="146" x2="375" y2="151" stroke="#475569"/>
+      <text x="375" y="163" text-anchor="middle" fill="#334155" font-size="9" font-family="monospace">2.2 (g/kg/d)</text>
+
+      <!-- Two-phase line -->
+      <path d="M 75 135 L 262 62 L 395 62" fill="none" stroke="#2a78d6" stroke-width="3"/>
+      <circle cx="95" cy="127" r="4" fill="#eb6834"/>
+      <circle cx="262" cy="62" r="5" fill="#1baf7a"/>
+      <text x="272" y="55" fill="#141e2e" font-size="9" font-weight="700">折點 1.62 g/kg/d（高原上限）</text>
+
+      <!-- Right prescription summary card -->
+      <rect x="426" y="16" width="260" height="158" rx="6" fill="#f8fafc" stroke="#cbd5e1"/>
+      <text x="438" y="36" fill="#141e2e" font-size="10" font-weight="700">門診開立蛋白質處方的 3 個實務換算眉角</text>
+      <text x="438" y="56" fill="#334155" font-size="8.7">1. <tspan font-weight="700" fill="#1e3a8a">重度肥胖者（BMI ≥30）勿用實際體重直乘：</tspan></text>
+      <text x="438" y="69" fill="#475569" font-size="8.4">   改用「理想/調整體重（BMI 24 對應體重）」乘以</text>
+      <text x="438" y="82" fill="#475569" font-size="8.4">   1.2–1.6 g/kg（通常落在每日 80–120 g 蛋白質）。</text>
+      <text x="438" y="101" fill="#334155" font-size="8.7">2. <tspan font-weight="700" fill="#047857">平均分配三餐以跨過「白胺酸閾值」：</tspan></text>
+      <text x="438" y="114" fill="#475569" font-size="8.4">   中高齡者存在「同化阻抗（Anabolic Resistance）」，</text>
+      <text x="438" y="127" fill="#475569" font-size="8.4">   每餐需達 25–35 g 優質蛋白（約 3–4 份豆魚蛋肉）</text>
+      <text x="438" y="140" fill="#475569" font-size="8.4">   才能有效啟動肌蛋白合成，忌早餐只吃麵包配茶！</text>
+      <text x="438" y="159" fill="#b91c1c" font-size="8.5" font-weight="700">3. 處方前必查 eGFR：CKD Stage 3b–5 未透析者禁用高蛋白！</text>
+    </svg>
+    <figcaption>
+      <strong>資料來源：</strong>雙階段折點迴歸依據 Morton RW et al. <em>Br J Sports Med</em> 2018 (<span class="pmid">PMID: 28698222</span>, PMCID: PMC5867436，49 項 RCT，n = 1,863，全文核對 <span class="ev ev-a">EV-A</span>)；腸泌素用藥期個別化蛋白質建議（至少 60–75 g/d 至 1.2–1.5+ g/kg）整合 Look et al. 2025 (<span class="pmid">PMID: 39996356</span>)。
+    </figcaption>
+  </figure>
+
+  <div class="callout c-say">
+    <div class="ct">💬 對病人可以直接這樣講（運動與吃蛋白質的診間行動指令）</div>
+    <p>
+      「走路跟慢跑對心臟很好，但<strong>研究發現光靠走路減肥，還是會掉肌肉跟骨質</strong>；只有讓肌肉『出力對抗重量』——像深蹲、彈力帶、啞鈴或推牆——身體才會收到『這塊肌肉我還需要用，不准拆掉！』的命令。再搭配<strong>每一餐都要有大約一個手掌心大小（約 25 到 30 克蛋白質）的豆、魚、蛋、肉</strong>，特別是早餐不能只吃澱粉。重訓是下訂單，蛋白質是磚塊，兩樣湊齊，你減下來的才會幾乎全是純脂肪，以後就算停藥也不容易復胖！」
+    </p>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- PART V: 中醫雙軌評讀與臨床整合                                        -->
+  <!-- ===================================================================== -->
+  <div class="page-break"></div>
+
+  <div class="part-header part-5">
+    <div class="pk">PART V · TRADITIONAL CHINESE MEDICINE DUAL-TRACK INTEGRATION</div>
+    <h2>中醫雙軌評讀：從「脾主身之肌肉」與李東垣「少食而肥」看現代護肌減重</h2>
+    <p>嚴格區分「經典病機傳承（EV-C）」與「現代人體臨床試驗（EV-B）」，為中醫減重門診建立兼具文化說服力與實證安全邊界的診療框架。</p>
+  </div>
+
+  <div class="sec-title">
+    <span class="sn">5.1</span>
+    <h3>第一層｜經典理論與病機重建：為什麼古人早就看穿「虛胖＝肌少症肥胖」？</h3>
+  </div>
+
+  <div class="tcm-classic">
+    <div class="ct">經典原著軌 <span class="ev ev-c">EV-C｜《黃帝內經・素問》與李東垣《脾胃論》</span></div>
+    <div class="quote">
+      • 《素問・痿論》：「脾主身之肌肉。」《素問・太陰陽明論》：「四肢皆稟氣於胃，而不得至經，必因於脾，乃得稟也。今脾病不能為胃行其津液，四肢不得稟水穀氣，氣日以衰，脈道不利，筋骨肌肉，皆無氣以生，故不用焉。」<br>
+      • 金・李東垣《脾胃論・脾胃盛衰論》：「百病皆由脾胃衰而生也……<strong>脾胃俱旺，則能食而肥；脾胃俱虛，則不能食而瘦，或少食而肥，雖肥而四肢不舉，蓋脾實而邪氣盛也。</strong>」
+    </div>
+    <p style="margin:0;font-size:8.8pt;color:#334155;">
+      <strong>臨床病機詮釋：</strong>李東垣在八百年前便精準區分了兩種截然不同的肥胖：①「脾胃俱旺，能食而肥」對應現代肌肉量充足、代謝尚可的實證肥胖（壯胖）；②<strong>「脾胃俱虛，少食而肥，雖肥而四肢不舉」</strong>則一針見血地描繪出<strong>肌少症肥胖（Sarcopenic Obesity）與反覆節食復胖者</strong>——病人明明吃得很少（熱量攝取低、代謝適應性低下），卻依然臃腫肥胖（痰濕膏脂內停），而且四肢沉重無力、握力與坐站功能衰退（四肢不得稟水穀氣，肌肉無氣以生）！這也解釋了為何中醫減重<strong>大忌濫用苦寒攻下（如長期重用番瀉葉、大黃瀉下脫水）或極端斷食傷脾</strong>：攻伐脾氣看似三天掉兩公斤（實為脫水與掉肌），實則摧毀「脾主運化」的肌肉代謝引擎，導致痰濁更難化除。
+    </p>
+  </div>
+
+  <div class="sec-title">
+    <span class="sn">5.2</span>
+    <h3>第二層｜現代生理對照與中醫非藥物／針灸人體實證邊界</h3>
+  </div>
+
+  <p>
+    依循雙軌評讀原則，中醫「健脾益氣、培土生肌」的理論不能直接等同於現代療效數據，必須檢視實際人體隨機對照試驗（RCT）做到了什麼程度、尚有哪些限制：
+  </p>
+
+  <table>
+    <thead>
+      <tr>
+        <th style="width: 24%;">介入策略與代表文獻</th>
+        <th style="width: 23%;">研究設計與樣本（證據等級）</th>
+        <th style="width: 33%;">已核實之人體量化結果</th>
+        <th style="width: 20%;">實證邊界與不確定性</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>傳統導引：八段錦（Baduanjin）對照阻力訓練</strong><br>Wu et al., <em>J Cachexia Sarcopenia Muscle</em> 2025 <span class="pmid">PMID: 41371252</span></td>
+        <td>24 週單中心 RCT，n = 90 名原發性肌少症長者（60–77 歲），每週 3 次、每次 60 分鐘（PMC12695133 全文核對）<span class="ev ev-b">EV-B</span></td>
+        <td>24 週後八段錦顯著改善身體功能與下肢肌量；GEE 模型顯示相較對照組在 SPPB 總分（<code>B = 1.94</code>, 95% CI 1.20–2.68）、平衡、下肢肌力、步速、骨骼肌指數 SMI（<code>B = 0.37</code>）與雙腿肌肉量均有統計顯著優勢（p &lt; 0.05）。</td>
+        <td>受試者以女性為主（77/90），上肢肌量無顯著差異；適合<strong>不敢進健身房或關節退化長者之入門下肢抗阻導引</strong>，年輕肥胖者仍應漸進加載重量。</td>
+      </tr>
+      <tr>
+        <td><strong>四肢電針 ＋ 口服必需胺基酸（EA + EAA）</strong><br>Zhou et al., <em>Obes Facts</em> 2018 <span class="pmid">PMID: 30089292</span></td>
+        <td>28 週 RCT，n = 48 名 ＞60 歲<strong>男性肌少症肥胖（SO）</strong>患者：電針四肢穴位（每 3 天 1 次共 12 週）＋每日兩次必需胺基酸 vs 單用胺基酸 <span class="ev ev-b">EV-B</span></td>
+        <td>兩組體脂率（BFP）於 12、20、28 週均顯著下降；但<strong>四肢骨骼肌指數（ASM/H<sup>2</sup>）在「電針＋胺基酸組」於第 12 週即顯著上升（單用胺基酸組至 28 週才顯著）</strong>，且 20 與 28 週組間差異顯著優於單用胺基酸組。</td>
+        <td>樣本數較小（n=48）、僅納入高齡男性且以 BIA 評估；電針可定位為<strong>輔助神經肌肉募集與局部微循環之增效手段，但必須搭配胺基酸／蛋白質原料</strong>！</td>
+      </tr>
+      <tr>
+        <td><strong>針灸結合八段錦／培土生肌電針</strong><br>2025–2026 最新試驗 <span class="pmid">PMID: 41569985</span> <span class="pmid">PMID: 43201077</span></td>
+        <td>老年肌少症 RCT（2026 僅摘要核實 <span class="ev ev-u">EV-U</span>）及多項進行中之假針灸對照試驗計畫書（PMC13873752）</td>
+        <td>初步報告支持針灸結合導引運動較單一介入更能改善肌力與生活品質；血清神經肌肉接點標記（CAF）機轉仍在驗證中。</td>
+        <td>高品質多中心假針灸盲法與 DXA/MRI 終點之大型數據仍在累積，門診溝通應保持審慎客觀。</td>
+      </tr>
+      <tr>
+        <td><strong>中藥複方辨證調理</strong><br>（參苓白朮散、補中益氣湯、防己黃耆湯等加減）</td>
+        <td>中醫肥胖／肌少症臨床辨證共識與小型臨床觀察 <span class="ev ev-c">EV-C</span></td>
+        <td>針對「脾虛痰濕」「氣虛水腫」改善餐後腹脹、疲倦乏力、腸胃耐受度（尤其<strong>緩解 GLP-1 藥物引起的噁心、胃排空延遲與食慾過度抑制導致吃不下蛋白質</strong>）。</td>
+        <td><strong>中藥本身不能無中生有合成肌纖維！</strong>不可宣稱單吃中藥能替代蛋白質與阻力訓練增肌。</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="sec-title">
+    <span class="sn">5.3</span>
+    <h3>第三層｜中醫診所「護肌減脂」臨床整合框與安全轉診邊界</h3>
+  </div>
+
+  <div class="grid-2">
+    <div class="callout c-pearl" style="margin:0;">
+      <div class="ct">🧭 中醫辨證與門診溝通整合（Clinical Integration）</div>
+      <p>
+        <strong>• 脾虛痰濕／氣虛虛胖型（少食而肥、四肢乏力、舌胖有齒痕、ECW/TBW 偏高）：</strong>治法採健脾益氣化濕（如黃耆、黨參、白朮、茯苓），衛教重點在於<strong>「糾正不敢吃肉蛋的錯誤節食」</strong>，把足量豆魚蛋肉解釋為「補養脾胃氣血的原料」，並以八段錦蹲樁或彈力帶啟動「四肢稟氣於胃」。<br>
+        <strong>• 胃熱濕阻／實胖型（能食而肥、口渴便秘、肌肉量原本充足）：</strong>清胃瀉火化濁不宜過久，一旦熱量赤字啟動，須同步追蹤握力與 ΔFFM/ΔWeight &lt; 25%。<br>
+        <strong>• 中西醫協同（正接受 GLP-1/GIP 注射之病人）：</strong>中醫健脾和胃針藥可減輕噁心脹氣，幫助病人吃得下每日 1.2–1.5 g/kg 蛋白質，搭配四肢穴位（足三里、豐隆、梁丘、曲池）電針與阻力訓練守住瘦體。
+      </p>
+    </div>
+
+    <div class="callout c-safe" style="margin:0;">
+      <div class="ct">🚨 安全警訊與西醫轉診紅旗（Safety &amp; Referral Boundaries）</div>
+      <p>
+        <strong>1. 開立高蛋白飲食前必核對腎功能：</strong>若病人合併糖尿病腎病變或慢性腎臟病 <strong>CKD Stage 3b–5（eGFR &lt; 45 mL/min/1.73m<sup>2</sup> 且未透析）</strong>，高蛋白飲食會加速腎絲球高灌流損傷，必須調降蛋白質（0.6–0.8 g/kg）並照會腎臟科／營養師！<br>
+        <strong>2. 非自願性快速體重與肌肉流失（惡病質紅旗）：</strong>若未刻意節食卻在 6 個月內體重減輕 &gt;5%，伴隨夜間盜汗、吞嚥困難、貧血或大便習慣改變，須立即排查惡性腫瘤、甲狀腺亢進或未控制糖尿病。<br>
+        <strong>3. 內分泌性肌無力與肥胖：</strong>向心性肥胖合併紫紋、近端肌無力（蹲下站不起來）須排除庫欣氏症候群（Cushing's）或嚴重甲狀腺功能低下。<br>
+        <strong>4. 麻黃／苦寒瀉下藥安全邊界：</strong>心血管疾病、高血壓、心律不整禁用含麻黃減重方；嚴禁長期開立刺激性瀉藥製造假性減重。
+      </p>
+    </div>
+  </div>
+
+  <figure style="margin-top: 11px;">
+    <div class="fig-head">
+      <span class="fig-num">FIGURE 6 · CLINIC WORKFLOW ALGORITHM</span>
+      <span class="fig-title">中醫減重門診「護肌減脂」初診篩檢、分層處方與每 4–8 週追蹤決策流程圖</span>
+    </div>
+    <svg viewBox="0 0 700 165" xmlns="http://www.w3.org/2000/svg" aria-label="門診護肌減脂決策流程圖">
+      <rect x="0" y="0" width="700" height="165" fill="#ffffff"/>
+
+      <!-- Step 1 -->
+      <rect x="10" y="18" width="152" height="130" rx="6" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.3"/>
+      <rect x="10" y="18" width="152" height="24" rx="6" fill="#1e293b"/>
+      <text x="86" y="34" text-anchor="middle" fill="#ffffff" font-size="9.5" font-weight="700">STEP 1｜初診基準建檔</text>
+      <text x="18" y="57" fill="#141e2e" font-size="8.4">• 體重 / 腰圍 / 小腿圍</text>
+      <text x="18" y="72" fill="#141e2e" font-size="8.4">• 標準化空腹 BIA (SMM,</text>
+      <text x="18" y="84" fill="#141e2e" font-size="8.4">  ASM/BMI, PhA, ECW/TBW)</text>
+      <text x="18" y="99" fill="#1e3a8a" font-size="8.4" font-weight="700">• 握力計 ＋ 5 次坐站秒數</text>
+      <text x="18" y="114" fill="#b91c1c" font-size="8.4" font-weight="700">• 抽血核對 eGFR / TSH / HbA1c</text>
+      <text x="18" y="131" fill="#8f3422" font-size="8.4">• 中醫辨證（實胖 vs 虛胖）</text>
+
+      <line x1="162" y1="83" x2="184" y2="83" stroke="#475569" stroke-width="1.8"/>
+      <polygon points="183,79 190,83 183,87" fill="#475569"/>
+
+      <!-- Step 2 -->
+      <rect x="192" y="18" width="160" height="130" rx="6" fill="#f0f7ff" stroke="#2a78d6" stroke-width="1.3"/>
+      <rect x="192" y="18" width="160" height="24" rx="6" fill="#2a78d6"/>
+      <text x="272" y="34" text-anchor="middle" fill="#ffffff" font-size="9.5" font-weight="700">STEP 2｜風險分層診斷</text>
+      <text x="200" y="57" fill="#141e2e" font-size="8.4" font-weight="700">有無「肌少症肥胖 (SO)」？</text>
+      <text x="200" y="72" fill="#334155" font-size="8.2">• 握力低 (男&lt;28/34, 女&lt;18/20kg)</text>
+      <text x="200" y="85" fill="#334155" font-size="8.2">  或 5 次坐站 ≥12 秒</text>
+      <text x="200" y="98" fill="#334155" font-size="8.2">• ASM/BMI 偏低 或 PhA 偏低</text>
+      <rect x="200" y="108" width="144" height="32" rx="4" fill="#ffffff" stroke="#93c5fd"/>
+      <text x="272" y="122" text-anchor="middle" fill="#b91c1c" font-size="8.2" font-weight="700">陽性者嚴禁極低熱量節食！</text>
+      <text x="272" y="134" text-anchor="middle" fill="#1e3a8a" font-size="8">溫和赤字 300–500 kcal/d 即可</text>
+
+      <line x1="352" y1="83" x2="374" y2="83" stroke="#475569" stroke-width="1.8"/>
+      <polygon points="373,79 380,83 373,87" fill="#475569"/>
+
+      <!-- Step 3 -->
+      <rect x="382" y="18" width="154" height="130" rx="6" fill="#ecfdf5" stroke="#1baf7a" stroke-width="1.3"/>
+      <rect x="382" y="18" width="154" height="24" rx="6" fill="#1baf7a"/>
+      <text x="459" y="34" text-anchor="middle" fill="#ffffff" font-size="9.5" font-weight="700">STEP 3｜三合一護肌處方</text>
+      <text x="390" y="57" fill="#064e3b" font-size="8.4" font-weight="700">1. 蛋白質（eGFR 正常者）：</text>
+      <text x="390" y="70" fill="#334155" font-size="8.2">   1.2–1.6 g/kg 調整體重（分三餐）</text>
+      <text x="390" y="86" fill="#064e3b" font-size="8.4" font-weight="700">2. 抗阻＋有氧雙軌運動：</text>
+      <text x="390" y="99" fill="#334155" font-size="8.2">   每週 2–3 次阻力（或八段錦入門）</text>
+      <text x="390" y="115" fill="#8f3422" font-size="8.4" font-weight="700">3. 中醫健脾化濕 / 四肢電針：</text>
+      <text x="390" y="128" fill="#334155" font-size="8.2">   護胃氣、穩食慾、忌苦寒瀉下</text>
+
+      <line x1="536" y1="83" x2="558" y2="83" stroke="#475569" stroke-width="1.8"/>
+      <polygon points="557,79 564,83 557,87" fill="#475569"/>
+
+      <!-- Step 4 -->
+      <rect x="566" y="18" width="124" height="130" rx="6" fill="#fef7e6" stroke="#eda100" stroke-width="1.3"/>
+      <rect x="566" y="18" width="124" height="24" rx="6" fill="#d97706"/>
+      <text x="628" y="34" text-anchor="middle" fill="#ffffff" font-size="9.2" font-weight="700">STEP 4｜每 4–8 週複評</text>
+      <text x="573" y="57" fill="#78350f" font-size="8.3" font-weight="700">計算瘦體流失比：</text>
+      <text x="573" y="70" fill="#141e2e" font-size="8.5" font-family="monospace">ΔFFM ÷ ΔWeight</text>
+      <text x="573" y="88" fill="#15803d" font-size="8.2" font-weight="700">✓ &lt;25% 且握力穩：</text>
+      <text x="573" y="100" fill="#334155" font-size="8">  維持現行計畫</text>
+      <text x="573" y="118" fill="#b91c1c" font-size="8.2" font-weight="700">✗ &gt;30% 或握力跌：</text>
+      <text x="573" y="130" fill="#334155" font-size="8">  縮小赤字/補蛋白/加重訓</text>
+    </svg>
+    <figcaption>
+      <strong>流程設計依據：</strong>整合 ESPEN/EASO 2022 肌少症肥胖共識 (<span class="pmid">PMID: 35196654</span>)、AWGS 2019/2025 (<span class="pmid">PMID: 32033882</span>, <span class="pmid">PMID: 41188603</span>)、LITOE 試驗 (<span class="pmid">PMID: 28514618</span>) 與中醫臨床安全規範。
+    </figcaption>
+  </figure>
+
+  <div class="callout c-say">
+    <div class="ct">💬 對病人可以直接這樣講（中醫「養脾氣＝養肌肉」的白話總結）</div>
+    <p>
+      「中醫兩千年前的經典就講『<strong>脾主身之肌肉</strong>』，還說有一種人叫『<strong>少食而肥，雖肥而四肢不舉</strong>』——意思就是吃得像小鳥一樣少，卻還是瘦不下來，而且手腳沒力氣、整天累，這就是現在醫學講的『肌少型虛胖』。如果這時候還用拉肚子或餓肚子的偏方，只會把脾氣跟肌肉傷得更重！我們用中藥跟針灸幫你把脾胃運化的力氣養回來、消掉水腫痰濕，同時你回家要幫我吃夠蛋白質、做點讓大腿出力的運動，這樣養出來的才是真正不會復胖的好體質！」
+    </p>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- APPENDIX: QUICK REFERENCE, SEARCH LOG & PENDING FULL-TEXT LIST        -->
+  <!-- ===================================================================== -->
+  <div class="page-break"></div>
+
+  <div class="part-header part-app">
+    <div class="pk">APPENDIX · QUICK REFERENCE, VERIFIED CITATIONS &amp; PENDING FULL-TEXT LIST</div>
+    <h2>附錄：核心實證數據速查表、檢索查核紀錄與待調閱文獻清單</h2>
+    <p>每一筆數字均可追溯至 PMID / PMCID / DOI；受付費牆限制而僅以官方摘要核實之 6 篇論文全數誠實列管。</p>
+  </div>
+
+  <div class="sec-title">
+    <span class="sn">A.1</span>
+    <h3>已核對合法全文之核心文獻速查表（14 篇 PMC Open Access / Author Manuscript 全文核驗）</h3>
+  </div>
+
+  <table>
+    <thead>
+      <tr>
+        <th style="width: 6%;">#</th>
+        <th style="width: 24%;">第一作者、年份與期刊</th>
+        <th style="width: 24%;">識別碼（PMID / PMCID / NCT）</th>
+        <th style="width: 12%;">證據等級</th>
+        <th style="width: 34%;">本報告引用之關鍵核實數據</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td class="r">1</td>
+        <td><strong>Wang Z et al., 2010 &amp; 2012</strong><br><em>Am J Clin Nutr</em> / <em>IJBCR</em></td>
+        <td><span class="pmid">PMID: 20962155</span> (PMC2980962)<br><span class="pmid">PMID: 25309131</span> (PMC4192648)</td>
+        <td><span class="ev ev-b">EV-B</span></td>
+        <td>驗證器官靜息代謝率 <i>K</i><sub>i</sub>：骨骼肌 <code>13.0</code> (&gt;50歲 12.6) vs 脂肪 <code>4.5</code> (&gt;50歲 4.4) kcal/kg/d；四大內臟占體重 ~4.5% 卻占 REE ~55%。</td>
+      </tr>
+      <tr>
+        <td class="r">2</td>
+        <td><strong>DeFronzo &amp; Tripathy, 2009</strong><br><em>Diabetes Care</em></td>
+        <td><span class="pmid">PMID: 19875544</span><br>PMCID: PMC2811436</td>
+        <td><span class="ev ev-a">EV-A</span></td>
+        <td>正血糖高胰島素鉗夾下，骨骼肌負責全身 <strong>&gt;80% 葡萄糖攝取處置</strong>（約 2/3 合成肌肝醣），骨骼肌胰島素阻抗為 T2DM 核心缺陷。</td>
+      </tr>
+      <tr>
+        <td class="r">3</td>
+        <td><strong>Severinsen &amp; Pedersen, 2020</strong><br><em>Endocrine Reviews</em></td>
+        <td><span class="pmid">PMID: 32393961</span><br>PMCID: PMC7288608</td>
+        <td><span class="ev ev-a">EV-A</span></td>
+        <td>確立骨骼肌為分泌數百種 <strong>Myokines</strong> 之內分泌器官；收縮釋放之 IL-6 誘導 IL-10/IL-1ra 抗發炎並促進脂解與跨器官對話。</td>
+      </tr>
+      <tr>
+        <td class="r">4</td>
+        <td><strong>Srikanthan &amp; Karlamangla, 2014</strong><br><em>Am J Med</em> (NHANES III)</td>
+        <td><span class="pmid">PMID: 24561114</span><br>PMCID: PMC4035379</td>
+        <td><span class="ev ev-b">EV-B</span></td>
+        <td>n=3,659 追蹤 13.2 年：最高四分位肌肉量指數（MMI）較最低組全因死亡風險下降（Adjusted RR <code>0.81</code>, HR <code>0.80</code>）。</td>
+      </tr>
+      <tr>
+        <td class="r">5</td>
+        <td><strong>Cawthon PM et al., 2019 &amp; 2021</strong><br><em>J Gerontol A</em> (MrOS)</td>
+        <td><span class="pmid">PMID: 29897420</span> (PMC6521914)<br><span class="pmid">PMID: 32442245</span> (PMC7756711)</td>
+        <td><span class="ev ev-b">EV-B</span></td>
+        <td>n=1,382–1,425：D<sub>3</sub>-Creatine 直接測得之功能性肌肉量強烈預測跌倒（OR 2.49）、失能與死亡（RR 1.8），優於 DXA Lean Mass。</td>
+      </tr>
+      <tr>
+        <td class="r">6</td>
+        <td><strong>Donini LM et al., 2022</strong><br><em>Obes Facts</em> (ESPEN/EASO)</td>
+        <td><span class="pmid">PMID: 35196654</span><br>PMCID: PMC9210010</td>
+        <td><span class="ev ev-a">EV-A</span></td>
+        <td>國際肌少症肥胖（SO）診斷共識：篩檢（高 BMI/腰圍＋風險）→ 先測肌力功能 → 再測身體組成（高 FM%＋低 SMM/W），分 Stage I/II。</td>
+      </tr>
+      <tr>
+        <td class="r">7</td>
+        <td><strong>Akamatsu Y et al., 2022</strong><br><em>J Cachexia Sarcopenia Muscle</em></td>
+        <td><span class="pmid">PMID: 34845859</span><br>PMCID: PMC8818694</td>
+        <td><span class="ev ev-b">EV-B</span></td>
+        <td>n=1,419：BIA 50kHz 相位角（PhA）獨立反映肌肉品質，預測高齡者肌少症切點：男 <code>5.04°</code>、女 <code>4.20°</code>（AUC 0.838–0.850）。</td>
+      </tr>
+      <tr>
+        <td class="r">8</td>
+        <td><strong>Heymsfield SB et al., 2014</strong><br><em>Obesity Reviews</em></td>
+        <td><span class="pmid">PMID: 24447775</span><br>PMCID: PMC3970209</td>
+        <td><span class="ev ev-a">EV-A</span></td>
+        <td>系統性檢驗減重「Quarter FFM Rule（ΔFFM/ΔWeight ≈ 25%）」，解析年齡、起始體脂率、活動量與熱量赤字幅度對瘦體流失比之調控。</td>
+      </tr>
+      <tr>
+        <td class="r">9</td>
+        <td><strong>Look M et al., 2025</strong><br><em>Diabetes Obes Metab</em> (SURMOUNT-1)</td>
+        <td><span class="pmid">PMID: 39996356</span> (PMC11965027)<br>NCT04184622</td>
+        <td><span class="ev ev-a">EV-A</span></td>
+        <td>DXA 次分析（n=160，72週）：Tirzepatide 總減重 <code>-21.3%</code>，脂肪 <code>-33.9%</code>（-15.9 kg），瘦體 <code>-10.9%</code>（-5.6 kg）；流失結構為 <strong>74% 脂肪 / 26% 瘦體</strong>。</td>
+      </tr>
+      <tr>
+        <td class="r">10</td>
+        <td><strong>Hjelmesæth J et al., 2026 &amp; Kim 2026</strong><br><em>DOM</em> (STEP UP) / <em>DMJ</em></td>
+        <td><span class="pmid">PMID: 42764399</span> (PMC13731004)<br><span class="pmid">PMID: 42722378</span> (PMC13561646)</td>
+        <td><span class="ev ev-b">EV-B</span></td>
+        <td>STEP UP 72 週 MRI（n=55）：Semaglutide 降低大腿肌內脂肪浸潤 <code>-0.92%</code>（p=0.001）；Kim 2026 綜整腸泌素治療下「重質勝於重量」之護肌框架。</td>
+      </tr>
+      <tr>
+        <td class="r">11</td>
+        <td><strong>Wilding JPH et al., 2022</strong><br><em>Diabetes Obes Metab</em> (STEP 1 Ext)</td>
+        <td><span class="pmid">PMID: 35441470</span> (PMC9542252)<br>NCT03548935</td>
+        <td><span class="ev ev-a">EV-A</span></td>
+        <td>STEP 1 停藥延伸（n=327）：68 週減重 <code>-17.3%</code>，停藥 1 年後<strong>回彈 +11.6 個百分點（復胖約 2/3）</strong>，淨減重僅剩 -5.6%。</td>
+      </tr>
+      <tr>
+        <td class="r">12</td>
+        <td><strong>Fothergill E &amp; Hall KD, 2016</strong><br><em>Obesity</em> (Biggest Loser 6-yr)</td>
+        <td><span class="pmid">PMID: 27136388</span><br>PMCID: PMC4989512</td>
+        <td><span class="ev ev-b">EV-B</span></td>
+        <td>n=14 追蹤 6 年：平均減 58.3 kg 後復胖 41.0 kg，但實測 RMR 仍低於基線 704 kcal/d，<strong>持久性代謝適應達 <code>-499 ± 207 kcal/d</code></strong>。</td>
+      </tr>
+      <tr>
+        <td class="r">13</td>
+        <td><strong>Dulloo AG et al., 2018</strong><br><em>Eur J Clin Nutr</em></td>
+        <td><span class="pmid">PMID: 29559726</span><br>PMCID: PMC5945583</td>
+        <td><span class="ev ev-b">EV-B</span></td>
+        <td>闡明「瘦體赤字回饋驅動過食」與「脂肪快於瘦體復原之時間差」，導致減重後<strong>補償性增脂（Collateral Fattening）與脂肪超調</strong>。</td>
+      </tr>
+      <tr>
+        <td class="r">14</td>
+        <td><strong>Villareal DT et al., 2017; Morton 2018; Jensen 2024; Wu 2025</strong></td>
+        <td><span class="pmid">PMID: 28514618</span> <span class="pmid">PMID: 28698222</span><br><span class="pmid">PMID: 38544798</span> <span class="pmid">PMID: 41371252</span></td>
+        <td><span class="ev ev-a">EV-A</span><br><span class="ev ev-b">EV-B</span></td>
+        <td>LITOE 證實重訓保留瘦體（-2% vs 純有氧 -5%）與骨質；Morton 確立 <code>1.62 g/kg/d</code> 蛋白質折點；Jensen 證實運動助停藥後維持 ≥10% 減重（OR 4.2）；Wu 證實 24 週八段錦改善肌少症（SPPB B=1.94）。</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="sec-title">
+    <span class="sn">A.2</span>
+    <h3>未能取得合法免費全文之《待調閱文獻清單》（醫師可協助補齊 PDF 至 <code>papers/</code>）</h3>
+  </div>
+
+  <p style="font-size:8.6pt;color:#334155;">
+    以下 6 篇文獻因出版社付費牆限制（無 PMC 免費全文），本報告目前<strong>嚴格僅引用其 PubMed 官方摘要或公開會議摘要之可驗證數據，並標為 <span class="ev ev-u">EV-U</span></strong>。醫師若透過醫院或學會圖書館取得 PDF，請放入儲存庫的 <code>papers/</code> 資料夾並告知檔名，即可立即抽提全文細部亞組數據並升級證據標章：
+  </p>
+
+  <table>
+    <thead>
+      <tr>
+        <th style="width: 11%;">優先級</th>
+        <th style="width: 25%;">文獻資訊（作者、年份、期刊）</th>
+        <th style="width: 24%;">PMID / DOI / 試驗編號</th>
+        <th style="width: 40%;">目前引用依據與取得全文後可補充之關鍵細節</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>🔴 必要</strong></td>
+        <td><strong>Wilding JPH et al., 2021</strong><br><em>N Engl J Med</em> (STEP 1 主試驗)</td>
+        <td><span class="pmid">PMID: 33567185</span><br>DOI: 10.1056/NEJMoa2032183<br>NCT03548935</td>
+        <td>目前已由 PubMed 摘要核實主試驗 n=1,961（體重 -14.9% vs -2.4%）並配合 <em>J Endocr Soc</em> 公開摘要（PMC8089287, n=140 DXA）核對；<strong>補齊 NEJM 全文與 Supplementary Appendix 後可核驗 DXA 亞組四肢瘦體（ALM）與絕對公斤數細目</strong>。</td>
+      </tr>
+      <tr>
+        <td><strong>🔴 必要</strong></td>
+        <td><strong>Chen LK（陳亮恭）et al., 2025</strong><br><em>Nature Aging</em> (AWGS 2025 共識)</td>
+        <td><span class="pmid">PMID: 41188603</span><br>DOI: 10.1038/s43587-025-01004-y</td>
+        <td>目前已由 PubMed 摘要及 2026 PMC 全文綜述（PMC13561646 表 1、PMC13556062）交叉核對 50–64 歲與 ASM/BMI 切點；<strong>補齊原文 PDF 可直接核對亞洲各國常模附表與社區處置流程原圖</strong>。</td>
+      </tr>
+      <tr>
+        <td><strong>🔴 必要</strong></td>
+        <td><strong>Chen LK（陳亮恭）et al., 2020</strong><br><em>JAMDA</em> (AWGS 2019 共識)</td>
+        <td><span class="pmid">PMID: 32033882</span><br>DOI: 10.1016/j.jamda.2019.12.012</td>
+        <td>官方摘要已完整列出所有切點（握力 28/18 kg、BIA 7.0/5.7、DXA 7.0/5.4、小腿圍 34/33 cm）；補齊全文可核對治療章節之運動營養細部建議等級。</td>
+      </tr>
+      <tr>
+        <td><strong>🟡 有用</strong></td>
+        <td><strong>Longland TM, Phillips SM et al., 2016</strong><br><em>Am J Clin Nutr</em></td>
+        <td><span class="pmid">PMID: 26817506</span><br>DOI: 10.3945/ajcn.115.119339<br>NCT01776359</td>
+        <td>摘要已完整載明 40% 熱量赤字下 2.4 vs 1.2 g/kg 蛋白質之四室模型 LBM（+1.2 vs +0.1 kg）與減脂（-4.8 vs -3.5 kg）；補齊全文可補充荷爾蒙與腎功能生化細項表。</td>
+      </tr>
+      <tr>
+        <td><strong>🟡 有用</strong></td>
+        <td><strong>Lundgren JR et al., 2021</strong><br><em>N Engl J Med</em> (S-LiTE 主試驗)</td>
+        <td><span class="pmid">PMID: 33951361</span><br>DOI: 10.1056/NEJMoa2028198<br>NCT04122716</td>
+        <td>其停藥延伸期（Jensen 2024, PMC10965408）已有免費全文；補齊 2021 NEJM 主論文全文可補充治療第 52 週之 DXA 瘦體質量精確標準差。</td>
+      </tr>
+      <tr>
+        <td><strong>🟡 有用</strong></td>
+        <td><strong>Costa Pereira JPD et al., 2024</strong> &amp;<br><strong>Zhou 2018 / 針灸+八段錦 2026</strong></td>
+        <td><span class="pmid">PMID: 39549478</span> (PhA MA)<br><span class="pmid">PMID: 30089292</span> / <span class="pmid">PMID: 41569985</span></td>
+        <td>摘要均已載明相關係數（PhA vs SMD r=0.54, AUC=0.85）與組間顯著性；補齊全文可抽提各時間點具體均數與電針穴位參數表。</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div style="margin-top: 8px; padding: 7px 10px; background: #f1f5f9; border-radius: 5px; font-size: 7.7pt; color: #475569; line-height: 1.5;">
+    <strong>檢索與查核紀錄（Search &amp; Audit Trail）：</strong>檢索資料庫：PubMed / NCBI Entrez、PubMed Central (PMC) Full-Text XML、Europe PMC REST API、ClinicalTrials.gov｜最後查核日期：2026-12-23｜核心檢索式：<code>("weight loss" OR "semaglutide" OR "tirzepatide" OR "caloric restriction") AND ("skeletal muscle" OR "lean mass" OR "fat-free mass" OR "sarcopenic obesity") AND ("adaptive thermogenesis" OR "collateral fattening" OR "resistance training" OR "protein" OR "bioelectrical impedance" OR "phase angle" OR "Baduanjin" OR "acupuncture")</code>｜免責聲明：本報告供醫療專業人員臨床研討與衛教規劃參考，個別患者處方須依臨床診察與實驗室檢查裁量。
+  </div>
+
+</div>
+</body>
+</html>

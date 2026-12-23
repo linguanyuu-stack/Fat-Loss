@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<title>臨床醫學實證更新報告範本（Template Specification）</title>
+<style>
+  @page { size: A4 portrait; margin: 14mm 14mm 17mm 14mm; }
+  :root {
+    --paper: #fcfbf8;
+    --card: #ffffff;
+    --ink: #162030;
+    --ink2: #3b4759;
+    --mute: #64748b;
+    --rule: #d9e0e8;
+    /* 4-color fixed data palette */
+    --c-blue: #2a78d6;
+    --c-orange: #eb6834;
+    --c-green: #1baf7a;
+    --c-yellow: #eda100;
+    /* Semantic statuses */
+    --good: #15803d;
+    --warning: #b45309;
+    --serious: #c2410c;
+    --critical: #b91c1c;
+    --serif: "Noto Serif CJK TC", "Noto Serif TC", Georgia, serif;
+    --sans: "Noto Sans CJK TC", "Noto Sans TC", -apple-system, sans-serif;
+    --mono: "JetBrains Mono", "DejaVu Sans Mono", monospace;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--sans); font-size: 10pt; line-height: 1.72; }
+  h1, h2, h3, h4 { font-family: var(--serif); color: var(--ink); margin-top: 0; }
+  .page-break { break-before: page; page-break-before: always; }
+  .avoid-break, figure, table, .callout, .stat-row { break-inside: avoid; page-break-inside: avoid; }
+  /* Evidence badges */
+  .ev { display: inline-block; font-family: var(--mono); font-size: 7.5pt; font-weight: 700; padding: 1px 6px; border-radius: 4px; vertical-align: 1px; margin: 0 2px; }
+  .ev-a { background: #dcfce7; color: #14532d; border: 1px solid #86efac; }
+  .ev-b { background: #dbeafe; color: #1e3a8a; border: 1px solid #93c5fd; }
+  .ev-c { background: #fef3c7; color: #78350f; border: 1px solid #fcd34d; }
+  .ev-x { background: #fee2e2; color: #991b1b; border: 1px solid #fca5a5; }
+  .ev-u { background: #f3e8ff; color: #581c87; border: 1px solid #d8b4fe; border-style: dashed; }
+  /* Stat bricks */
+  .stat-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 12px 0; }
+  .stat-brick { background: var(--card); border: 1px solid var(--rule); border-top: 3px solid var(--c-blue); border-radius: 6px; padding: 10px 12px; }
+  .stat-brick .val { font-family: var(--mono); font-size: 16pt; font-weight: 700; color: var(--ink); line-height: 1.2; }
+  .stat-brick .lbl { font-size: 8.5pt; color: var(--ink2); margin-top: 4px; }
+  /* Callouts */
+  .callout { border-radius: 6px; padding: 10px 14px; margin: 12px 0; border: 1px solid var(--rule); background: var(--card); }
+  .callout .ct { font-family: var(--mono); font-size: 8pt; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; margin-bottom: 4px; }
+  .c-myth { background: #fff5f5; border-left: 4px solid var(--critical); } .c-myth .ct { color: var(--critical); }
+  .c-pearl { background: #f0f9ff; border-left: 4px solid var(--c-blue); } .c-pearl .ct { color: #1d4ed8; }
+  .c-safe { background: #fffbeb; border-left: 4px solid var(--serious); } .c-safe .ct { color: var(--serious); }
+  .c-new { background: #ecfdf5; border-left: 4px solid var(--c-green); } .c-new .ct { color: var(--good); }
+  .c-say { background: #162030; color: #f8fafc; border: none; border-left: 5px solid var(--c-yellow); } .c-say .ct { color: #fbbf24; }
+</style>
+</head>
+<body>
+  <!-- Design specification reference template for medical-evidence-report -->
+  <h1>臨床實證更新報告排版規格範本</h1>
+  <div class="stat-row">
+    <div class="stat-brick"><div class="val">-14.9%</div><div class="lbl">範例重點數字磚 <span class="ev ev-a">EV-A</span></div></div>
+    <div class="stat-brick"><div class="val">1.6 g/kg</div><div class="lbl">蛋白質建議閾值 <span class="ev ev-a">EV-A</span></div></div>
+    <div class="stat-brick"><div class="val">25–39%</div><div class="lbl">無運動減重瘦體流失占比 <span class="ev ev-a">EV-A</span></div></div>
+  </div>
+  <div class="callout c-say">
+    <div class="ct">對病人可以直接這樣講（Patient-Facing Translation）</div>
+    <p>這裡放直接能唸給門診病人聽的白話解釋。</p>
+  </div>
+</body>
+</html>
