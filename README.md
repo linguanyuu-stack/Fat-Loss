@@ -12,7 +12,13 @@
 - [`待調閱清單.md`](./待調閱清單.md)：遵循學術倫理（全程不使用 Sci-Hub），完整記錄 **5 篇已補齊全文 PDF 之二次核驗與修訂明細**，以及剩餘 3 項選讀補充附錄／次要文獻（`EV-U`）。
 - [`papers/`](./papers/)：存放醫師合法調閱歸檔之核心期刊全文 PDF（目前已收錄 AWGS 2025、AWGS 2019、STEP 1 *NEJM*、Longland 2016 *AJCN*、Zhou 2018 電針 RCT 共 5 篇去重全文）。
 
-### 2. 已安裝之專案專屬 Skills（位於 `.agents/skills/`，開啟本 Repo 即可自動載入）
+### 2. 中醫診所民眾科普系列（醫師口吻版，位於 [`clinic-articles/`](./clinic-articles/)）
+- [`醫師寫作語氣設定檔.md`](./clinic-articles/醫師寫作語氣設定檔.md)：紀錄醫師專屬診間對話風格、台式口語、台灣農村俗語庫、「有做有加分」白話補充與順口溜規範，後續新增衛教文可直接套用。
+- [`01_護肌減脂科普五篇_醫師口吻版.md`](./clinic-articles/01_護肌減脂科普五篇_醫師口吻版.md)：第 1–5 篇完整候診區讀本（為什麼肌肉是養老本、InBody 判讀三大坑、溜溜球復胖與討肌肉警報、走路 vs 抗阻與蛋白質處方、中醫脾主肌肉與現代實證）。
+- [`06_不想練也想守住肌肉_懶人護肌飲食科普篇.md`](./clinic-articles/06_不想練也想守住肌肉_懶人護肌飲食科普篇.md)：第 6 篇（不愛重訓族群的三餐蛋白分配、台灣外食對照表、溫和赤字與中醫脾胃吸收）。
+- [`07_吃素與不愛吃肉怎麼湊蛋白質_素食護肌科普篇.md`](./clinic-articles/07_吃素與不愛吃肉怎麼湊蛋白質_素食護肌科普篇.md)：第 7 篇（排雷百頁豆腐與炸麵輪、蛋奶素／純素一餐 25–30g 蛋白照抄表、中醫溫脾防脹氣三招）。
+
+### 3. 已安裝之專案專屬 Skills（位於 `.agents/skills/`，開啟本 Repo 即可自動載入）
 1. **[`medical-evidence-report`](./.agents/skills/medical-evidence-report/SKILL.md)**：
    - 產出 A4 印刷級臨床實證更新／文獻回顧報告（含 5 級證據標章 `EV-A/B/C/X/U`、雙層書寫「對病人可以直接這樣講」白話框、中醫雙軌評讀、手刻 inline SVG 圖表規範與 PDF 視覺 QA 流程）。
    - 內附零外部依賴之 PDF 轉換腳本：`node .agents/skills/medical-evidence-report/scripts/build-pdf.js report.html 減重與骨骼肌代謝_臨床實證報告.pdf`
