@@ -9,8 +9,8 @@
 ### 1. 核心醫學實證報告（醫師版）
 - [`report.html`](./report.html)：**自成一體（Self-contained）的臨床實證報告原始檔**（所有 CSS 與 6 張手刻醫學數據／機轉 SVG 圖表均為 100% inline，離線開啟與列印零失真，後續更新章節直接修改此檔即可）。
 - [`減重與骨骼肌代謝_臨床實證報告.pdf`](./減重與骨骼肌代謝_臨床實證報告.pdf)：透過 Chrome DevTools Protocol 印出之 **A4 印刷級 PDF**（含頁碼與分頁防截斷 QA）。
-- [`待調閱清單.md`](./待調閱清單.md)：遵循學術倫理（全程不使用 Sci-Hub），完整記錄 **5 篇已補齊全文 PDF 之二次核驗與修訂明細**，以及剩餘 3 項選讀補充附錄／次要文獻（`EV-U`）。
-- [`papers/`](./papers/)：存放醫師合法調閱歸檔之核心期刊全文 PDF（目前已收錄 AWGS 2025、AWGS 2019、STEP 1 *NEJM*、Longland 2016 *AJCN*、Zhou 2018 電針 RCT 共 5 篇去重全文）。
+- [`待調閱清單.md`](./待調閱清單.md)：遵循學術倫理（全程不使用 Sci-Hub），完整記錄 **8 篇已補齊全文 PDF 之二次核驗與修訂明細**，以及剩餘 3 項選讀補充附錄／次要文獻（`EV-U`）。
+- [`papers/`](./papers/)：存放醫師合法調閱歸檔之核心期刊全文 PDF（目前已收錄 AWGS 2025、AWGS 2019、STEP 1 *NEJM*、Longland 2016 *AJCN*、Zhou 2018 電針 RCT、Damas 2016 *J Physiol*、Kreitzman 1992 *AJCN*、Fernández-Elías 2015 *EJAP* 共 8 篇去重全文）。
 
 ### 2. 中醫診所民眾科普系列（醫師口吻版，位於 [`clinic-articles/`](./clinic-articles/)）
 - [`醫師寫作語氣設定檔.md`](./clinic-articles/醫師寫作語氣設定檔.md)：紀錄醫師專屬診間對話風格、台式口語、台灣農村俗語庫、「有做有加分」白話補充與順口溜規範，後續新增衛教文可直接套用。
